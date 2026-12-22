@@ -167,7 +167,7 @@ export function VayoraAssistant({ open, onOpenChange }: VayoraAssistantProps) {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.8, y: 16 }}
             transition={{ duration: 0.3, ease: LUXURY_EASE }}
-            className="fixed right-5 bottom-5 z-50 sm:right-7 sm:bottom-7"
+            className="fixed right-4 bottom-4 z-50 sm:right-6 sm:bottom-6"
           >
             <span
               aria-hidden="true"
@@ -202,10 +202,10 @@ export function VayoraAssistant({ open, onOpenChange }: VayoraAssistantProps) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 18, scale: 0.96 }}
             transition={{ duration: 0.28, ease: LUXURY_EASE }}
-            className="fixed inset-x-3 bottom-3 z-50 flex h-[min(600px,84svh)] flex-col overflow-hidden rounded-2xl border border-[#d4b572]/65 bg-[#fffdf9] shadow-[0_26px_72px_rgba(35,29,23,0.22)] sm:inset-x-auto sm:right-6 sm:bottom-6 sm:w-[395px]"
+            className="fixed inset-x-3 bottom-3 z-50 flex h-[min(600px,84svh)] flex-col overflow-hidden rounded-2xl border border-[#c9a96e]/65 bg-[#fcf9f3] shadow-[0_26px_72px_rgba(23,20,17,0.28)] sm:inset-x-auto sm:right-6 sm:bottom-6 sm:w-[395px]"
           >
-            {/* Dual-Tone Header: Deep Espresso + Gold above Ivory chat canvas */}
-            <div className="flex items-center justify-between border-b border-[#d4b572]/35 bg-[#15120e] px-5 py-4">
+            {/* Dual-Tone Header: Deep Obsidian + Gold above Ivory chat canvas */}
+            <div className="flex items-center justify-between border-b border-[#c9a96e]/35 bg-[#171411] px-5 py-4">
               <div className="flex items-center gap-3">
                 <span className="flex h-10 w-10 items-center justify-center rounded-full border border-[#ebd7a8]/65 bg-gradient-to-br from-[#d4b572] to-[#9a742e] text-[#14110e] shadow-sm">
                   <MessageCircle className="h-5 w-5" aria-hidden="true" />

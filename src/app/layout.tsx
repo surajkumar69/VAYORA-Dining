@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
+import { Cormorant_Garamond, DM_Sans } from "next/font/google";
 import { MotionConfig } from "framer-motion";
 import { RESTAURANT } from "@/data/restaurant";
 import { SiteShell } from "@/components/SiteShell";
@@ -13,10 +13,10 @@ const cormorant = Cormorant_Garamond({
   display: "swap",
 });
 
-const jakarta = Plus_Jakarta_Sans({
+const dmSans = DM_Sans({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
-  variable: "--font-jakarta",
+  weight: ["300", "400", "500", "600", "700"],
+  variable: "--font-dm-sans",
   display: "swap",
 });
 
@@ -29,15 +29,15 @@ export const metadata: Metadata = {
     template: `%s | ${RESTAURANT.brandName}`,
   },
   description:
-    "Experience light, serene luxury contemporary Indian vegetarian fine dining at VAYORA DINING. Explore our story, à la carte menu, signature dishes, gallery, private events, catering, and reservations.",
+    "Contemporary Indian vegetarian fine dining at VAYORA DINING, Perth. Explore our menu, signature dishes, gallery, private dining, catering, gift vouchers, and reservations.",
   keywords: [
     "VAYORA DINING",
+    "Perth fine dining",
     "luxury Indian restaurant",
     "vegetarian fine dining",
-    "tasting menu India",
+    "tasting menu",
     "private dining",
-    "luxury catering",
-    "contemporary Indian cuisine",
+    "gift vouchers",
   ],
   openGraph: {
     type: "website",
@@ -63,7 +63,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#14110e",
+  themeColor: "#171411",
   colorScheme: "light",
 };
 
@@ -75,12 +75,12 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${cormorant.variable} ${jakarta.variable} scroll-smooth`}
+      className={`${cormorant.variable} ${dmSans.variable} scroll-smooth`}
     >
-      <body className="paper-grain min-h-screen bg-[#faf6ef] text-[#231d17] antialiased selection:bg-[#d4b572]/35 selection:text-[#231d17]">
+      <body className="paper-grain min-h-screen bg-[#f7f2e9] text-[#1f1a15] antialiased selection:bg-[#c9a96e]/35 selection:text-[#171411]">
         <a
           href="#main-content"
-          className="visually-hidden fixed top-4 left-4 z-[100] rounded-sm bg-[#231d17] px-4 py-2 text-sm font-medium text-[#faf6ef]"
+          className="visually-hidden fixed top-4 left-4 z-[100] rounded-sm bg-[#171411] px-4 py-2 text-sm font-medium text-[#f7f2e9]"
         >
           Skip to main content
         </a>

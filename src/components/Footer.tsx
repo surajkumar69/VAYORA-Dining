@@ -44,15 +44,15 @@ const FOOTER_LINKS = [
 
 export function Footer() {
   return (
-    <footer className="relative border-t border-[#d4b572]/30 bg-[#12100e] pt-18 pb-10 text-[#d8cfc0]">
-      <div className="mx-auto max-w-7xl px-6 lg:px-8">
+    <footer className="relative border-t border-[#c9a96e]/30 bg-[#171411] pt-18 pb-10 text-[#dfd6c8]">
+      <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <Link href="/" aria-label={`${RESTAURANT.brandName} Home`}>
+            <Link href="/" aria-label={`${RESTAURANT.brandName} Home`} className="inline-block">
               <VayoraLogo variant="footer" tone="dark" />
             </Link>
-            <p className="mt-5 max-w-xs text-sm leading-[1.82] text-[#b2a797]">
-              {RESTAURANT.tagline}. A harmonious balance of warm ivory calm, candlelit charcoal
+            <p className="mt-4 max-w-xs text-sm leading-[1.82] text-[#bdb1a0]">
+              {RESTAURANT.tagline}. A harmonious balance of warm ivory calm, deep obsidian
               intimacy, and slow-simmered vegetarian heritage.
             </p>
             <div className="mt-6 flex items-center gap-3">
@@ -67,7 +67,7 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={label}
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-sm border border-[#d4b572]/35 bg-[#1a1612] text-[#dfc282] transition-colors hover:border-[#ebd298] hover:bg-[#c9a45c] hover:text-[#12100e]"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-sm border border-[#c9a96e]/35 bg-[#29231d] text-[#dfc38e] transition-colors hover:border-[#e5cc99] hover:bg-[#c9a96e] hover:text-[#171411]"
                 >
                   <Icon className="h-4 w-4" />
                 </a>
@@ -76,13 +76,13 @@ export function Footer() {
           </div>
 
           <div className="lg:col-span-2">
-            <h3 className="text-[11px] font-semibold tracking-[0.26em] text-[#dfc282] uppercase">
+            <h3 className="text-[11px] font-semibold tracking-[0.26em] text-[#dfc38e] uppercase">
               Pages
             </h3>
-            <ul className="mt-5 space-y-2.5 text-sm text-[#b2a797]">
+            <ul className="mt-5 space-y-2.5 text-sm text-[#bdb1a0]">
               {FOOTER_LINKS.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="transition-colors hover:text-[#ebd298]">
+                  <Link href={link.href} className="transition-colors hover:text-[#e5cc99]">
                     {link.label}
                   </Link>
                 </li>
@@ -91,13 +91,13 @@ export function Footer() {
           </div>
 
           <div className="lg:col-span-3">
-            <h3 className="text-[11px] font-semibold tracking-[0.26em] text-[#dfc282] uppercase">
+            <h3 className="text-[11px] font-semibold tracking-[0.26em] text-[#dfc38e] uppercase">
               Opening Hours
             </h3>
-            <ul className="mt-5 space-y-3 text-sm text-[#b2a797]">
+            <ul className="mt-5 space-y-3 text-sm text-[#bdb1a0]">
               {RESTAURANT.hours.map((h) => (
                 <li key={h.days}>
-                  <span className="block font-medium text-[#f5efe4]">{h.days}</span>
+                  <span className="block font-medium text-[#f7f2e9]">{h.days}</span>
                   <span className="text-xs">
                     {h.lunch === "Closed" ? h.dinner : `Lunch: ${h.lunch} · Dinner: ${h.dinner}`}
                   </span>
@@ -107,31 +107,31 @@ export function Footer() {
           </div>
 
           <div className="lg:col-span-3">
-            <h3 className="text-[11px] font-semibold tracking-[0.26em] text-[#dfc282] uppercase">
+            <h3 className="text-[11px] font-semibold tracking-[0.26em] text-[#dfc38e] uppercase">
               Concierge
             </h3>
-            <div className="mt-5 space-y-3 text-sm text-[#b2a797]">
+            <div className="mt-5 space-y-3 text-sm text-[#bdb1a0]">
               <p>
-                <span className="font-medium text-[#f5efe4]">{RESTAURANT.contact.locationName}</span>
+                <span className="font-medium text-[#f7f2e9]">{RESTAURANT.contact.locationName}</span>
                 <br />
                 {RESTAURANT.contact.addressLine1}
                 <br />
                 {RESTAURANT.contact.city}, {RESTAURANT.contact.country}
               </p>
               <p>
-                <a href={RESTAURANT.contact.phoneHref} className="transition-colors hover:text-[#ebd298]">
+                <a href={RESTAURANT.contact.phoneHref} className="transition-colors hover:text-[#e5cc99]">
                   {RESTAURANT.contact.phoneDisplay}
                 </a>
               </p>
               <p>
-                <a href={`mailto:${RESTAURANT.contact.email}`} className="transition-colors hover:text-[#ebd298]">
+                <a href={`mailto:${RESTAURANT.contact.email}`} className="transition-colors hover:text-[#e5cc99]">
                   {RESTAURANT.contact.email}
                 </a>
               </p>
               <div className="pt-2">
                 <Link
                   href="/reservations"
-                  className="inline-flex min-h-[42px] items-center rounded-sm bg-[#c9a45c] px-5 text-[11px] font-semibold tracking-[0.2em] text-[#14110e] uppercase transition-colors hover:bg-[#e5ca8c]"
+                  className="inline-flex min-h-[42px] items-center rounded-sm bg-[#c9a96e] px-5 text-[11px] font-semibold tracking-[0.2em] text-[#171411] uppercase transition-colors hover:bg-[#e5cc99]"
                 >
                   Reserve a Table
                 </Link>
@@ -142,7 +142,7 @@ export function Footer() {
 
         <div className="gold-rule mt-14 mb-7" aria-hidden="true" />
 
-        <div className="flex flex-col items-center justify-between gap-4 text-center text-xs text-[#9c9181] sm:flex-row sm:text-left">
+        <div className="flex flex-col items-center justify-between gap-4 text-center text-xs text-[#a59989] sm:flex-row sm:text-left">
           <p>&copy; 2026 {RESTAURANT.brandName}. All rights reserved.</p>
           <p className="text-[11px] tracking-[0.06em]">
             100% Vegetarian Contemporary Indian Fine Dining
@@ -150,7 +150,7 @@ export function Footer() {
           <a
             href="#main-content"
             aria-label="Back to top"
-            className="inline-flex items-center gap-1.5 text-[11px] font-medium tracking-[0.2em] text-[#dfc282] uppercase transition-colors hover:text-[#f5efe4]"
+            className="inline-flex items-center gap-1.5 text-[11px] font-medium tracking-[0.2em] text-[#dfc38e] uppercase transition-colors hover:text-[#f7f2e9]"
           >
             <span>Top</span>
             <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />

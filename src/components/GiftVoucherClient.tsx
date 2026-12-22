@@ -292,7 +292,7 @@ export function GiftVoucherClient() {
                   {/* Card Top Row */}
                   <div className="flex flex-wrap items-start justify-between gap-4">
                     <VayoraLogo
-                      variant="navbar"
+                      variant="card"
                       tone={isIvory ? "light" : "dark"}
                     />
                     <div className="text-right">

@@ -1,80 +1,104 @@
 import Image from "next/image";
 
 interface VayoraLogoProps {
-  variant?: "navbar" | "footer" | "crest";
-  showWordmark?: boolean;
+  variant?: "navbar" | "footer" | "crest" | "card";
   tone?: "dark" | "light";
   className?: string;
   priority?: boolean;
 }
 
 /**
- * Renders the official uploaded VAYORA DINING logo.
- * On dark obsidian surfaces it blends seamlessly; on light ivory surfaces
- * it sits framed inside an embossed espresso-and-gold medallion crest.
+ * Displays the authentic uploaded VAYORA DINING logo (`vayora-logo-transparent.png`,
+ * 808x628, natural ratio 1.29:1) using `object-contain` with zero cropping,
+ * distortion, or corner artifacts.
+ *
+ * - On dark obsidian backgrounds (`tone="dark"`), the transparent gold artwork
+ *   sits cleanly and directly on the surface.
+ * - On light ivory backgrounds (`tone="light"`), it sits inside a refined
+ *   Deep Obsidian pill seal so every gold highlight stays crisp and luminous.
  */
 export function VayoraLogo({
   variant = "navbar",
-  showWordmark = true,
   tone = "dark",
   className = "",
   priority = false,
 }: VayoraLogoProps) {
+  const isLight = tone === "light";
+
   if (variant === "crest") {
     return (
-      <span
-        className={`inline-flex items-center justify-center overflow-hidden rounded-full border border-[#d4b572]/55 bg-[#12100e] p-2 shadow-[0_14px_38px_rgba(0,0,0,0.45)] ${className}`}
+      <div
+        className={`relative inline-flex shrink-0 items-center justify-center ${
+          isLight
+            ? "rounded-xl border border-[#c9a96e]/45 bg-[#171411] px-5 py-3 shadow-[0_14px_34px_rgba(23,20,17,0.18)]"
+            : ""
+        } ${className}`}
       >
         <Image
-          src="/images/vayora-logo.png"
+          src="/images/vayora-logo-transparent.png"
           alt="VAYORA DINING Official Logo"
-          width={220}
-          height={146}
+          width={808}
+          height={628}
           priority={priority}
           fetchPriority={priority ? "high" : undefined}
-          className="h-24 w-36 rounded-full object-cover object-center sm:h-28 sm:w-44"
+          className="h-24 w-auto object-contain select-none sm:h-28 lg:h-32"
         />
-      </span>
+      </div>
     );
   }
 
-  const isFooter = variant === "footer";
-  const isDark = tone === "dark";
+  if (variant === "footer") {
+    return (
+      <div className={`inline-flex shrink-0 items-center ${className}`}>
+        <Image
+          src="/images/vayora-logo-transparent.png"
+          alt="VAYORA DINING Official Logo"
+          width={808}
+          height={628}
+          className="h-24 w-auto object-contain select-none sm:h-28"
+        />
+      </div>
+    );
+  }
 
-  return (
-    <span className={`inline-flex shrink-0 items-center gap-3 ${className}`}>
-      <span
-        className={`relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full border border-[#d4b572]/55 bg-[#12100e] shadow-[0_4px_18px_rgba(0,0,0,0.28)] ${
-          isFooter ? "h-14 w-14" : "h-11 w-11 sm:h-12 sm:w-12"
-        }`}
+  if (variant === "card") {
+    return (
+      <div
+        className={`inline-flex shrink-0 items-center justify-center ${
+          isLight
+            ? "rounded-lg border border-[#c9a96e]/45 bg-[#171411] px-3.5 py-2 shadow-[0_8px_22px_rgba(23,20,17,0.14)]"
+            : ""
+        } ${className}`}
       >
         <Image
-          src="/images/vayora-logo.png"
-          alt="VAYORA DINING Emblem"
-          width={112}
-          height={112}
-          priority={priority}
-          className="h-full w-full scale-[1.28] object-cover object-center"
+          src="/images/vayora-logo-transparent.png"
+          alt="VAYORA DINING Official Logo"
+          width={808}
+          height={628}
+          className="h-14 w-auto object-contain select-none sm:h-16"
         />
-      </span>
-      {showWordmark && (
-        <span className="flex flex-col leading-none">
-          <span
-            className={`font-display font-semibold tracking-[0.22em] uppercase ${
-              isDark ? "text-[#faf4e8]" : "text-[#231d17]"
-            } ${isFooter ? "text-xl" : "text-[17px] sm:text-[19px]"}`}
-          >
-            VAYORA
-          </span>
-          <span
-            className={`mt-1 text-[9px] font-medium tracking-[0.38em] uppercase ${
-              isDark ? "text-[#dfc282]" : "text-[#9a742e]"
-            }`}
-          >
-            DINING
-          </span>
-        </span>
-      )}
-    </span>
+      </div>
+    );
+  }
+
+  // Default: "navbar" — generous, razor-sharp, uncropped, clearly recognizable
+  return (
+    <div
+      className={`inline-flex shrink-0 items-center ${
+        isLight
+          ? "rounded-lg border border-[#c9a96e]/45 bg-[#171411] px-3 py-1.5"
+          : ""
+      } ${className}`}
+    >
+      <Image
+        src="/images/vayora-logo-transparent.png"
+        alt="VAYORA DINING"
+        width={808}
+        height={628}
+        priority={priority}
+        fetchPriority={priority ? "high" : undefined}
+        className="h-11 w-auto object-contain select-none sm:h-[52px] lg:h-[56px]"
+      />
+    </div>
   );
 }

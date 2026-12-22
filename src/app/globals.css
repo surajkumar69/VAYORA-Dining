@@ -1,29 +1,29 @@
 @import "tailwindcss";
 
 :root {
-  /* Light Luxury Color System */
-  --bg-ivory: #faf6ef;
-  --bg-cream: #fffdf9;
-  --bg-beige: #f1eae0;
-  --bg-sand: #e7dccb;
-  --bg-glass: rgba(255, 253, 249, 0.9);
+  /* Refined Dual-Tone Luxury Palette */
+  --bg-ivory: #f7f2e9;
+  --bg-cream: #fcf9f3;
+  --bg-beige: #e8ddcc;
+  --bg-sand: #ddd0ba;
+  --bg-obsidian: #171411;
+  --bg-charcoal: #29231d;
 
-  /* Champagne & Antique Gold Accents */
-  --gold-champagne: #d4b572;
-  --gold-primary: #b68d40;
-  --gold-deep: #8f6b28;
-  --gold-tint: rgba(182, 141, 64, 0.11);
-  --gold-hairline: rgba(182, 141, 64, 0.26);
-  --gold-hairline-strong: rgba(143, 107, 40, 0.5);
+  /* Champagne Gold Accents */
+  --gold-champagne: #c9a96e;
+  --gold-light: #e0c796;
+  --gold-deep: #967236;
+  --gold-tint: rgba(201, 169, 110, 0.12);
+  --gold-hairline: rgba(201, 169, 110, 0.28);
+  --gold-hairline-strong: rgba(201, 169, 110, 0.56);
 
-  /* Refined Warm Typography Inks */
-  --ink-espresso: #231d17;
-  --ink-charcoal: #373028;
-  --ink-grey: #5e564c;
-  --ink-muted: #7c7368;
-  --border-warm: #e4d9c9;
+  /* Typography Inks */
+  --ink-primary: #1f1a15;
+  --ink-secondary: #4e453b;
+  --ink-muted: #72675a;
+  --border-soft: #dfd3c0;
 
-  /* Error Feedback */
+  /* Feedback */
   --error-crimson: #9f2f2b;
 }
 
@@ -32,20 +32,22 @@
   --color-cream: var(--bg-cream);
   --color-beige: var(--bg-beige);
   --color-sand: var(--bg-sand);
-  --color-gold: var(--gold-primary);
-  --color-champagne: var(--gold-champagne);
+  --color-obsidian: var(--bg-obsidian);
+  --color-charcoal: var(--bg-charcoal);
+  --color-gold: var(--gold-champagne);
+  --color-gold-light: var(--gold-light);
   --color-gold-deep: var(--gold-deep);
-  --color-espresso: var(--ink-espresso);
-  --color-warm-grey: var(--ink-grey);
+  --color-espresso: var(--ink-primary);
   --font-display: var(--font-cormorant), Georgia, "Times New Roman", serif;
-  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  --font-sans: var(--font-dm-sans), system-ui, -apple-system, sans-serif;
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 108px;
+  scroll-padding-top: 96px;
   background-color: var(--bg-ivory);
-  color: var(--ink-espresso);
+  color: var(--ink-primary);
+  overflow-x: clip;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -56,7 +58,7 @@ html {
 
 body {
   background-color: var(--bg-ivory);
-  color: var(--ink-espresso);
+  color: var(--ink-primary);
   font-family: var(--font-sans);
   overflow-x: clip;
   text-rendering: optimizeLegibility;
@@ -64,11 +66,11 @@ body {
 }
 
 ::selection {
-  background: rgba(212, 181, 114, 0.35);
-  color: var(--ink-espresso);
+  background: rgba(201, 169, 110, 0.34);
+  color: var(--bg-obsidian);
 }
 
-/* Warm refined scrollbar */
+/* Refined minimalist scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
@@ -77,59 +79,78 @@ body {
   background: var(--bg-beige);
 }
 ::-webkit-scrollbar-thumb {
-  background: #cbbba3;
+  background: #bfaf97;
   border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--gold-primary);
+  background: var(--gold-champagne);
 }
 
-/* Subtle champagne paper-grain texture for tactile warmth */
+/* Subtle organic paper grain for tactile warmth */
 .paper-grain::before {
   content: "";
   position: fixed;
   inset: 0;
   z-index: 60;
   pointer-events: none;
-  opacity: 0.022;
+  opacity: 0.018;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
 }
 
-/* Signature Gold Crest Medallion wrapping the official logo on light surfaces */
-.vayora-crest {
-  background: radial-gradient(circle at 50% 45%, #1d1a16 0%, #0e0d0b 75%);
-  box-shadow:
-    0 6px 22px rgba(35, 29, 23, 0.16),
-    inset 0 0 0 1px rgba(212, 181, 114, 0.45);
-}
-
-/* Editorial gold divider rules */
+/* Editorial gold hairlines */
 .gold-rule {
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(182, 141, 64, 0.52), transparent);
+  background: linear-gradient(90deg, transparent, rgba(201, 169, 110, 0.6), transparent);
 }
 
 .gold-rule-left {
   height: 1px;
-  background: linear-gradient(90deg, rgba(182, 141, 64, 0.65), transparent);
+  background: linear-gradient(90deg, rgba(201, 169, 110, 0.72), transparent);
 }
 
 /* Restrained champagne-antique gold editorial text gradient */
 .text-gold-luxury {
-  background: linear-gradient(125deg, #8b6622 0%, #b68d40 48%, #9a742e 100%);
+  background: linear-gradient(125deg, #8b6529 0%, #c9a96e 48%, #987132 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
-/* Light theme luxury image shadow */
+.text-gold-dark {
+  background: linear-gradient(125deg, #c9a96e 0%, #ecd6a8 50%, #c9a96e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Elevated soft editorial frame */
 .editorial-frame {
-  box-shadow: 0 24px 60px rgba(35, 29, 23, 0.1);
+  box-shadow: 0 24px 64px rgba(23, 20, 17, 0.11);
+}
+
+/* Subtle gold underline hover utility */
+.gold-hover-link {
+  position: relative;
+}
+.gold-hover-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1px;
+  background: var(--gold-champagne);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.gold-hover-link:hover::after {
+  transform: scaleX(1);
 }
 
 /* Accessible focus ring */
 :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
-  outline: 2px solid var(--gold-deep);
+  outline: 2px solid var(--gold-champagne);
   outline-offset: 3px;
 }
 
@@ -137,7 +158,7 @@ body {
 dialog:modal {
   overscroll-behavior: contain;
   background: transparent;
-  color: var(--ink-espresso);
+  color: var(--ink-primary);
   border: 0;
   padding: 0;
   max-width: min(94vw, 980px);
@@ -146,16 +167,16 @@ dialog:modal {
 }
 
 dialog::backdrop {
-  background: rgba(32, 26, 20, 0.62);
-  backdrop-filter: blur(6px);
+  background: rgba(23, 20, 17, 0.68);
+  backdrop-filter: blur(7px);
   overflow: hidden;
   overscroll-behavior: contain;
 }
 
-/* Light-theme scroll-driven parallax enhancement */
+/* Scroll-driven parallax enhancement */
 @media (prefers-reduced-motion: no-preference) {
   @supports ((animation-timeline: view()) and (animation-range: entry)) {
-    @keyframes vayora-parallax-light {
+    @keyframes vayora-parallax-smooth {
       from {
         transform: translateY(-4%) scale(1.06);
       }
@@ -165,38 +186,38 @@ dialog::backdrop {
     }
 
     .scroll-parallax-media {
-      animation: vayora-parallax-light linear both;
+      animation: vayora-parallax-smooth linear both;
       animation-timeline: view();
       animation-range: entry 0% exit 100%;
     }
   }
 }
 
-/* Light Luxury Form Controls */
+/* Luxury Form Controls */
 .vayora-input {
   width: 100%;
   min-height: 48px;
   background-color: var(--bg-cream);
   border: 1px solid #d7cbb8;
-  color: var(--ink-espresso);
+  color: var(--ink-primary);
   font-size: max(1rem, 0.95em);
-  line-height: 1.4;
+  line-height: 1.45;
   padding: 0.72rem 0.95rem;
   border-radius: 2px;
   transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
 }
 
 .vayora-input::placeholder {
-  color: #9b9183;
+  color: #938879;
 }
 
 .vayora-input:hover {
-  border-color: #bfa678;
+  border-color: #bfa577;
 }
 
 .vayora-input:focus {
-  border-color: var(--gold-primary);
-  box-shadow: 0 0 0 3px rgba(212, 181, 114, 0.18);
+  border-color: var(--gold-champagne);
+  box-shadow: 0 0 0 3px rgba(201, 169, 110, 0.2);
   background-color: #ffffff;
 }
 
@@ -216,7 +237,7 @@ dialog::backdrop {
   margin-top: 0.35rem;
 }
 
-/* Canonical visually-hidden utility */
+/* Visually hidden helper */
 .visually-hidden:where(:not(:focus-within, :active)) {
   position: absolute !important;
   clip-path: inset(50%) !important;
@@ -235,7 +256,7 @@ input[type="date"] {
 
 select.vayora-input option {
   background-color: var(--bg-cream);
-  color: var(--ink-espresso);
+  color: var(--ink-primary);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -243,15 +264,15 @@ select.vayora-input option {
     0%,
     100% {
       transform: scale(1);
-      opacity: 0.55;
+      opacity: 0.5;
     }
     50% {
-      transform: scale(1.18);
+      transform: scale(1.16);
       opacity: 0;
     }
   }
 
   .animate-gold-pulse {
-    animation: gold-pulse-ring 3.6s ease-in-out infinite;
+    animation: gold-pulse-ring 3.8s ease-in-out infinite;
   }
 }
