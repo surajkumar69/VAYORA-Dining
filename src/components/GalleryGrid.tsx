@@ -5,12 +5,12 @@ import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
 import { GALLERY_ITEMS, type GalleryItem } from "@/data/restaurant";
-import { SectionHeading, LUXURY_EASE } from "./MotionPrimitives";
+import { LUXURY_EASE } from "./MotionPrimitives";
 
 const FILTERS = ["All", "Cuisine", "Craft", "Ambience", "Private Dining"] as const;
 type GalleryFilter = (typeof FILTERS)[number];
 
-export function GallerySection() {
+export function GalleryGrid() {
   const [filter, setFilter] = useState<GalleryFilter>("All");
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -30,39 +30,14 @@ export function GallerySection() {
     setActiveIndex(null);
   };
 
-  const showPrev = () => {
-    setActiveIndex((prev) =>
-      prev === null ? null : (prev - 1 + visibleItems.length) % visibleItems.length
-    );
-  };
-
-  const showNext = () => {
-    setActiveIndex((prev) =>
-      prev === null ? null : (prev + 1) % visibleItems.length
-    );
-  };
-
   const currentItem: GalleryItem | null =
     activeIndex !== null ? visibleItems[activeIndex] ?? null : null;
 
   return (
-    <section
-      id="gallery"
-      aria-labelledby="gallery-heading"
-      className="relative border-t border-[#c9a45c]/14 bg-[#080808] py-24 sm:py-32"
-    >
+    <section className="bg-[#faf6ef] py-16 sm:py-24">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
-        <SectionHeading
-          eyebrow="Visual Archive"
-          title="Atmosphere & Culinary Craft"
-          description="Moments from our candlelit table, plated courses, hand-hammered brassware, and bespoke celebrations."
-        />
-        <span id="gallery-heading" className="sr-only">
-          Restaurant Gallery
-        </span>
-
-        {/* Filter buttons */}
-        <div className="mt-10 flex flex-wrap items-center justify-center gap-2 sm:gap-3">
+        {/* Category Filters */}
+        <div className="flex flex-wrap items-center justify-center gap-2.5">
           {FILTERS.map((label) => {
             const active = filter === label;
             return (
@@ -73,10 +48,10 @@ export function GallerySection() {
                   setFilter(label);
                   setActiveIndex(null);
                 }}
-                className={`min-h-[38px] rounded-sm border px-4 text-[11px] font-medium tracking-[0.2em] uppercase transition-all ${
+                className={`min-h-[40px] rounded-sm border px-5 text-[11px] font-semibold tracking-[0.2em] uppercase transition-all ${
                   active
-                    ? "border-[#c9a45c] bg-[#c9a45c] text-[#080808]"
-                    : "border-[#c9a45c]/22 text-[#b6ada0] hover:border-[#c9a45c]/60 hover:text-[#f5efe4]"
+                    ? "border-[#b68d40] bg-[#b68d40] text-[#fffdf9]"
+                    : "border-[#d8cbb7] bg-[#fffdf9] text-[#5e564c] hover:border-[#b68d40] hover:text-[#231d17]"
                 }`}
               >
                 {label}
@@ -85,10 +60,10 @@ export function GallerySection() {
           })}
         </div>
 
-        {/* Asymmetric Luxury Masonry Grid */}
+        {/* Light Luxury Editorial Gallery Grid */}
         <motion.div
           layout
-          className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5"
+          className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
         >
           <AnimatePresence mode="popLayout">
             {visibleItems.map((item, idx) => (
@@ -99,14 +74,14 @@ export function GallerySection() {
                 initial={{ opacity: 0, scale: 0.96 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.95 }}
-                transition={{ duration: 0.45, ease: LUXURY_EASE }}
+                transition={{ duration: 0.42, ease: LUXURY_EASE }}
                 onClick={() => openLightbox(idx)}
-                className={`group relative overflow-hidden rounded-sm border border-[#c9a45c]/18 bg-[#121110] text-left focus-visible:outline-offset-4 ${
+                className={`group flex flex-col overflow-hidden rounded-sm border border-[#e4d9c9] bg-[#fffdf9] p-3 text-left shadow-[0_12px_34px_rgba(35,29,23,0.06)] transition-all duration-400 hover:-translate-y-1 hover:border-[#b68d40]/65 hover:shadow-[0_22px_50px_rgba(35,29,23,0.12)] ${
                   item.span === "wide" ? "lg:col-span-2" : ""
                 }`}
               >
                 <div
-                  className={`relative w-full overflow-hidden ${
+                  className={`relative w-full overflow-hidden rounded-sm bg-[#ebe2d5] ${
                     item.span === "wide" ? "aspect-[16/9] lg:aspect-[21/10]" : "aspect-[4/3]"
                   }`}
                 >
@@ -122,23 +97,15 @@ export function GallerySection() {
                     }
                     className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                   />
-                  <div
-                    aria-hidden="true"
-                    className="absolute inset-0 bg-gradient-to-t from-[#080808]/90 via-[#080808]/15 to-transparent opacity-75 transition-opacity duration-500 group-hover:opacity-95"
-                  />
-                  <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-5">
-                    <div>
-                      <span className="text-[10px] font-medium tracking-[0.24em] text-[#c9a45c] uppercase">
-                        {item.category}
-                      </span>
-                      <p className="mt-1 font-display text-xl text-[#f5efe4] sm:text-2xl">
-                        {item.title}
-                      </p>
-                    </div>
-                    <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#c9a45c]/45 bg-[#080808]/70 text-[#e6cb91] opacity-0 transition-all duration-300 group-hover:opacity-100">
-                      <Expand className="h-4 w-4" aria-hidden="true" />
-                    </span>
-                  </div>
+                  <span className="absolute right-3 bottom-3 inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#fffdf9]/90 text-[#8f6b28] opacity-0 shadow-md transition-opacity duration-300 group-hover:opacity-100">
+                    <Expand className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                </div>
+                <div className="flex items-baseline justify-between gap-3 px-2 pt-4 pb-1">
+                  <h2 className="font-display text-2xl text-[#231d17]">{item.title}</h2>
+                  <span className="shrink-0 text-[10px] font-semibold tracking-[0.22em] text-[#9a742e] uppercase">
+                    {item.category}
+                  </span>
                 </div>
               </motion.button>
             ))}
@@ -146,7 +113,7 @@ export function GallerySection() {
         </motion.div>
       </div>
 
-      {/* Native Accessible Lightbox <dialog> */}
+      {/* Lightbox Modal */}
       <dialog
         ref={dialogRef}
         aria-label={currentItem ? `Gallery view: ${currentItem.title}` : "Gallery lightbox"}
@@ -154,11 +121,11 @@ export function GallerySection() {
         onClick={(e) => {
           if (e.target === dialogRef.current) closeLightbox();
         }}
-        className="w-[min(95vw,960px)] overflow-hidden rounded-sm border border-[#c9a45c]/35 !bg-[#0a0a09] shadow-2xl"
+        className="w-[min(95vw,960px)] overflow-hidden rounded-sm border border-[#d4b572]/60 !bg-[#fffdf9] shadow-2xl"
       >
         {currentItem && (
           <div className="relative flex flex-col">
-            <div className="relative aspect-[16/10] w-full bg-[#080808]">
+            <div className="relative aspect-[16/10] w-full bg-[#211c17]">
               <Image
                 src={currentItem.image}
                 alt={currentItem.alt}
@@ -166,13 +133,12 @@ export function GallerySection() {
                 sizes="(max-width: 1024px) 95vw, 960px"
                 className="object-contain"
               />
-
               <button
                 type="button"
                 onClick={closeLightbox}
                 autoFocus
                 aria-label="Close gallery view"
-                className="absolute top-4 right-4 inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#c9a45c]/45 bg-[#080808]/80 text-[#e6cb91] transition-colors hover:bg-[#c9a45c]/20"
+                className="absolute top-4 right-4 inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#fffdf9]/92 text-[#231d17] shadow-md hover:bg-[#fffdf9]"
               >
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>
@@ -181,17 +147,25 @@ export function GallerySection() {
                 <>
                   <button
                     type="button"
-                    onClick={showPrev}
+                    onClick={() =>
+                      setActiveIndex((prev) =>
+                        prev === null ? null : (prev - 1 + visibleItems.length) % visibleItems.length
+                      )
+                    }
                     aria-label="Previous photograph"
-                    className="absolute top-1/2 left-4 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-[#c9a45c]/35 bg-[#080808]/75 text-[#e6cb91] transition-colors hover:bg-[#c9a45c]/20"
+                    className="absolute top-1/2 left-4 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-[#fffdf9]/90 text-[#231d17] shadow-md hover:bg-[#fffdf9]"
                   >
                     <ChevronLeft className="h-5 w-5" aria-hidden="true" />
                   </button>
                   <button
                     type="button"
-                    onClick={showNext}
+                    onClick={() =>
+                      setActiveIndex((prev) =>
+                        prev === null ? null : (prev + 1) % visibleItems.length
+                      )
+                    }
                     aria-label="Next photograph"
-                    className="absolute top-1/2 right-4 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-[#c9a45c]/35 bg-[#080808]/75 text-[#e6cb91] transition-colors hover:bg-[#c9a45c]/20"
+                    className="absolute top-1/2 right-4 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-[#fffdf9]/90 text-[#231d17] shadow-md hover:bg-[#fffdf9]"
                   >
                     <ChevronRight className="h-5 w-5" aria-hidden="true" />
                   </button>
@@ -199,14 +173,14 @@ export function GallerySection() {
               )}
             </div>
 
-            <div className="flex items-center justify-between border-t border-[#c9a45c]/18 px-6 py-4">
+            <div className="flex items-center justify-between border-t border-[#e4d9c9] bg-[#fffdf9] px-6 py-4">
               <div>
-                <p className="text-[10px] font-medium tracking-[0.26em] text-[#c9a45c] uppercase">
+                <p className="text-[10px] font-semibold tracking-[0.24em] text-[#9a742e] uppercase">
                   {currentItem.category}
                 </p>
-                <p className="font-display text-2xl text-[#f5efe4]">{currentItem.title}</p>
+                <p className="font-display text-2xl text-[#231d17]">{currentItem.title}</p>
               </div>
-              <span className="text-xs tracking-[0.18em] text-[#8b8275]">
+              <span className="text-xs tracking-[0.18em] text-[#7c7368]">
                 {(activeIndex ?? 0) + 1} / {visibleItems.length}
               </span>
             </div>

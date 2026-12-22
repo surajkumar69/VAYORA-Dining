@@ -1,41 +1,35 @@
 # VAYORA DINING
 
-Ultra-premium contemporary Indian vegetarian fine-dining website built with **Next.js 16**, **React 19**, **TypeScript**, **Tailwind CSS v4**, **Framer Motion**, **Google Gemini (`@google/genai`)**, and **Supabase**.
+Ultra-premium light-luxury, multi-page contemporary Indian vegetarian fine-dining website built with **Next.js 16**, **React 19**, **TypeScript**, **Tailwind CSS v4**, and **Framer Motion**.
 
-## Features
+## Multi-Page Structure
 
-- **19 Complete Luxury Sections**: Announcement bar, scroll-aware navigation header with accessible mobile drawer, full-screen parallax hero, brand introduction & philosophy, signature tasting ritual, chef's specials, interactive course-based menu with dietary filters & dish detail modal, filterable gallery lightbox, distinction & seasonal offers, online table reservation system, private dining & catering packages with quote modal, testimonials, FAQ accordion, location map & hours, contact concierge form, and premium footer.
-- **Official Brand Identity**: Uploaded VAYORA DINING logo blended seamlessly into the deep matte black (`#080808`), metallic gold (`#C9A45C`), champagne gold (`#E6CB91`), and warm ivory (`#F5EFE4`) palette.
-- **VAYORA AI Digital Concierge**: Floating gold chat assistant backed by Google Gemini (`@google/genai` Interactions API, default `gemini-4-hydrogen`), grounded exclusively in `src/data/restaurant.ts` so prices, allergens, hours, and policies are never invented. Displays an explicit preview state until `GEMINI_API_KEY` is supplied.
-- **Table Reservations & Event Inquiries**: Validated end-to-end with Zod and persisted to Supabase (`supabase/schema.sql`), with graceful preview confirmation codes when Supabase credentials are not yet configured.
+- `/` — **Home** (editorial hero, brand introduction, featured dishes, highlights & reservation CTA)
+- `/about` — **About Us** (story, culinary philosophy, mission pillars & guest impressions)
+- `/menu` — **Our Menu** (categorized menu with dietary filters, prices, allergens & dish detail modal)
+- `/signature-dishes` — **Signature Dishes** (editorial showcase of chef highlights)
+- `/gallery` — **Gallery** (filterable visual archive & keyboard-accessible lightbox)
+- `/services` — **Our Services** (tasting rituals, private dining salons, catering packages & quote modal)
+- `/reservations` — **Reservations** (dedicated table booking page with confirmation code & WhatsApp handoff)
+- `/contact` — **Contact Us** (address, phone, email, opening hours, map, concierge form & FAQ accordion)
+
+## Static Chatbot — VAYORA Assistant
+
+- **100% frontend-only** rule-based assistant (`src/components/VayoraAssistant.tsx` + `src/data/chatbot.ts`).
+- **Zero AI API, zero backend, zero database, zero API keys.**
+- Accessible across every page via the floating champagne gold circular button at the bottom-right corner.
+- Includes all 9 predefined quick-reply buttons, smart keyword matching, typing indicator, clear/restart chat controls, clickable internal links, and WhatsApp contact link.
+- All responses read strictly from `src/data/restaurant.ts`.
 
 ## Local Setup
 
-1. Install dependencies:
-   ```bash
-   npm install
-   ```
+```bash
+npm install
+npm run dev
+```
 
-2. Configure environment variables:
-   ```bash
-   cp .env.example .env.local
-   ```
-   Fill in:
-   - `GEMINI_API_KEY` (required for live **VAYORA AI** multi-turn responses)
-   - `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` (required for persistent reservation & inquiry storage)
-   - `NEXT_PUBLIC_SITE_URL` (your production domain for SEO metadata & sitemap)
+Replace the configurable business data in [`src/data/restaurant.ts`](src/data/restaurant.ts) with the client's verified address, phone number, email, opening hours, menu items, INR pricing, policies, and guest reviews before production launch.
 
-3. Create Supabase tables:
-   Run [`supabase/schema.sql`](supabase/schema.sql) inside your Supabase SQL Editor.
+## Optional Supabase Persistence (Reservations & Inquiries)
 
-4. Replace configurable restaurant data:
-   Edit [`src/data/restaurant.ts`](src/data/restaurant.ts) with the client's verified address, phone number, email, opening hours, menu items, INR pricing, allergens, policies, private dining capacities, catering packages, and testimonials.
-
-5. Run the development server:
-   ```bash
-   npm run dev
-   ```
-
-## Deploying to Vercel
-
-Push the repository to GitHub, import it in Vercel, configure the environment variables from `.env.example`, and deploy.
+Copy `.env.example` to `.env.local`, configure your Supabase keys, and run [`supabase/schema.sql`](supabase/schema.sql) inside your Supabase SQL Editor. Without Supabase keys, reservation and inquiry forms run in graceful preview mode.

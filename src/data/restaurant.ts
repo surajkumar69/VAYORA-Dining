@@ -3,7 +3,7 @@
  * VAYORA DINING — Single Source of Truth (Configurable Restaurant Data)
  * ============================================================================
  * Replace the sample values below with verified client details prior to
- * production launch. Both the website UI and the VAYORA AI concierge read
+ * production launch. Both the website UI and VAYORA Assistant read
  * exclusively from this file so menu prices, ingredients, allergens, hours,
  * and policies remain 100% synchronized and grounded.
  */
@@ -405,7 +405,7 @@ export const EXPERIENCES_AND_OFFERS: ExperienceOffer[] = [
       "Advance table reservation recommended",
     ],
     ctaLabel: "Reserve Tasting Table",
-    ctaHref: "#reservations",
+    ctaHref: "/reservations",
   },
   {
     id: "midday-royal-table",
@@ -420,7 +420,7 @@ export const EXPERIENCES_AND_OFFERS: ExperienceOffer[] = [
       "Quiet acoustics & swift 60-minute service",
     ],
     ctaLabel: "Book Weekday Lunch",
-    ctaHref: "#reservations",
+    ctaHref: "/reservations",
   },
   {
     id: "celebration-privilege",
@@ -435,7 +435,7 @@ export const EXPERIENCES_AND_OFFERS: ExperienceOffer[] = [
       "Chef's celebratory mithai & sparkler finish",
     ],
     ctaLabel: "Plan Your Evening",
-    ctaHref: "#reservations",
+    ctaHref: "/reservations",
   },
 ];
 
@@ -462,8 +462,8 @@ export const WHY_CHOOSE_VAYORA = [
   },
   {
     number: "05",
-    title: "VAYORA AI Digital Concierge",
-    description: "Instant guidance on ingredients, allergens, pairings, and tasting experiences grounded strictly in our kitchen data.",
+    title: "VAYORA Assistant",
+    description: "Instant rule-based guidance on menu courses, signature dishes, allergens, hours, services, and booking links — right in your browser.",
   },
   {
     number: "06",
@@ -639,7 +639,7 @@ export const FAQS: FAQItem[] = [
   {
     question: "Do you offer allergen information for each dish?",
     answer:
-      "Yes. Common allergens including dairy, tree nuts, peanuts, gluten, and sesame are listed on every menu item and available instantaneously through VAYORA AI. Please inform your steward of any severe allergies upon arrival.",
+      "Yes. Common allergens including dairy, tree nuts, peanuts, gluten, and sesame are listed on every menu item and summarized through VAYORA Assistant. Please inform your steward of any severe allergies upon arrival.",
   },
   {
     question: "Can we host private dinners or off-site catering?",

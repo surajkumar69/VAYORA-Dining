@@ -1,43 +1,51 @@
 @import "tailwindcss";
 
 :root {
-  --bg-obsidian: #080808;
-  --bg-charcoal: #10100f;
-  --bg-elevated: #161513;
-  --bg-glass: rgba(12, 12, 11, 0.86);
+  /* Light Luxury Color System */
+  --bg-ivory: #faf6ef;
+  --bg-cream: #fffdf9;
+  --bg-beige: #f1eae0;
+  --bg-sand: #e7dccb;
+  --bg-glass: rgba(255, 253, 249, 0.9);
 
-  --gold-metallic: #c9a45c;
-  --gold-champagne: #e6cb91;
-  --gold-antique: #997636;
-  --gold-hairline: rgba(201, 164, 92, 0.22);
-  --gold-hairline-strong: rgba(230, 203, 145, 0.48);
+  /* Champagne & Antique Gold Accents */
+  --gold-champagne: #d4b572;
+  --gold-primary: #b68d40;
+  --gold-deep: #8f6b28;
+  --gold-tint: rgba(182, 141, 64, 0.11);
+  --gold-hairline: rgba(182, 141, 64, 0.26);
+  --gold-hairline-strong: rgba(143, 107, 40, 0.5);
 
-  --ivory: #f5efe4;
-  --ivory-soft: #e2d9c8;
-  --stone: #b6ada0;
-  --stone-muted: #8b8275;
+  /* Refined Warm Typography Inks */
+  --ink-espresso: #231d17;
+  --ink-charcoal: #373028;
+  --ink-grey: #5e564c;
+  --ink-muted: #7c7368;
+  --border-warm: #e4d9c9;
 
-  --error-rose: #e3877d;
+  /* Error Feedback */
+  --error-crimson: #9f2f2b;
 }
 
 @theme inline {
-  --color-obsidian: var(--bg-obsidian);
-  --color-charcoal: var(--bg-charcoal);
-  --color-elevated: var(--bg-elevated);
-  --color-gold: var(--gold-metallic);
+  --color-ivory: var(--bg-ivory);
+  --color-cream: var(--bg-cream);
+  --color-beige: var(--bg-beige);
+  --color-sand: var(--bg-sand);
+  --color-gold: var(--gold-primary);
   --color-champagne: var(--gold-champagne);
-  --color-antique: var(--gold-antique);
-  --color-ivory: var(--ivory);
-  --color-stone: var(--stone);
+  --color-gold-deep: var(--gold-deep);
+  --color-espresso: var(--ink-espresso);
+  --color-warm-grey: var(--ink-grey);
   --font-display: var(--font-cormorant), Georgia, "Times New Roman", serif;
   --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 96px;
-  background-color: var(--bg-obsidian);
-  color: var(--ivory);
+  scroll-padding-top: 108px;
+  background-color: var(--bg-ivory);
+  color: var(--ink-espresso);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -47,85 +55,89 @@ html {
 }
 
 body {
-  background-color: var(--bg-obsidian);
-  color: var(--ivory);
+  background-color: var(--bg-ivory);
+  color: var(--ink-espresso);
   font-family: var(--font-sans);
   overflow-x: clip;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
 }
 
-/* Selection styling */
 ::selection {
-  background: rgba(201, 164, 92, 0.32);
-  color: var(--ivory);
+  background: rgba(212, 181, 114, 0.35);
+  color: var(--ink-espresso);
 }
 
-/* Subtle luxury scrollbar */
+/* Warm refined scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #0a0a09;
+  background: var(--bg-beige);
 }
 ::-webkit-scrollbar-thumb {
-  background: #2f2a21;
+  background: #cbbba3;
   border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(201, 164, 92, 0.55);
+  background: var(--gold-primary);
 }
 
-/* Seamless logo blending against matte black surfaces */
-.vayora-logo-blend {
-  mix-blend-mode: lighten;
-  filter: contrast(1.28) brightness(1.06) saturate(1.08);
-  mask-image: radial-gradient(ellipse 68% 72% at 50% 50%, #000 58%, transparent 94%);
-  -webkit-mask-image: radial-gradient(ellipse 68% 72% at 50% 50%, #000 58%, transparent 94%);
-}
-
-/* Subtle gold hairline text sheen (restrained, not flashy) */
-.text-gold-editorial {
-  background: linear-gradient(120deg, #b89146 0%, #ecd49d 48%, #c9a45c 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-/* Fine dark grain overlay for tactile matte luxury */
-.grain-surface::before {
+/* Subtle champagne paper-grain texture for tactile warmth */
+.paper-grain::before {
   content: "";
   position: fixed;
   inset: 0;
   z-index: 60;
   pointer-events: none;
-  opacity: 0.025;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  opacity: 0.022;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
 }
 
-/* Gold shimmer border line utility */
+/* Signature Gold Crest Medallion wrapping the official logo on light surfaces */
+.vayora-crest {
+  background: radial-gradient(circle at 50% 45%, #1d1a16 0%, #0e0d0b 75%);
+  box-shadow:
+    0 6px 22px rgba(35, 29, 23, 0.16),
+    inset 0 0 0 1px rgba(212, 181, 114, 0.45);
+}
+
+/* Editorial gold divider rules */
 .gold-rule {
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(201, 164, 92, 0.55), transparent);
+  background: linear-gradient(90deg, transparent, rgba(182, 141, 64, 0.52), transparent);
 }
 
 .gold-rule-left {
   height: 1px;
-  background: linear-gradient(90deg, rgba(201, 164, 92, 0.65), transparent);
+  background: linear-gradient(90deg, rgba(182, 141, 64, 0.65), transparent);
 }
 
-/* Accessible focus-visible indicator across all interactive elements */
+/* Restrained champagne-antique gold editorial text gradient */
+.text-gold-luxury {
+  background: linear-gradient(125deg, #8b6622 0%, #b68d40 48%, #9a742e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Light theme luxury image shadow */
+.editorial-frame {
+  box-shadow: 0 24px 60px rgba(35, 29, 23, 0.1);
+}
+
+/* Accessible focus ring */
 :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
-  outline: 2px solid var(--gold-champagne);
+  outline: 2px solid var(--gold-deep);
   outline-offset: 3px;
 }
 
-/* Native <dialog> modal scroll containment (no body overflow locking) */
+/* Native <dialog> modal scroll containment */
 dialog:modal {
   overscroll-behavior: contain;
   background: transparent;
-  color: var(--ivory);
+  color: var(--ink-espresso);
   border: 0;
   padding: 0;
   max-width: min(94vw, 980px);
@@ -134,16 +146,16 @@ dialog:modal {
 }
 
 dialog::backdrop {
-  background: rgba(4, 4, 4, 0.88);
-  backdrop-filter: blur(8px);
+  background: rgba(32, 26, 20, 0.62);
+  backdrop-filter: blur(6px);
   overflow: hidden;
   overscroll-behavior: contain;
 }
 
-/* Subtle native scroll-driven parallax enhancement */
+/* Light-theme scroll-driven parallax enhancement */
 @media (prefers-reduced-motion: no-preference) {
   @supports ((animation-timeline: view()) and (animation-range: entry)) {
-    @keyframes vayora-parallax-slow {
+    @keyframes vayora-parallax-light {
       from {
         transform: translateY(-4%) scale(1.06);
       }
@@ -153,43 +165,44 @@ dialog::backdrop {
     }
 
     .scroll-parallax-media {
-      animation: vayora-parallax-slow linear both;
+      animation: vayora-parallax-light linear both;
       animation-timeline: view();
       animation-range: entry 0% exit 100%;
     }
   }
 }
 
-/* Form controls — WCAG compliant & zero premature :invalid styling */
+/* Light Luxury Form Controls */
 .vayora-input {
   width: 100%;
   min-height: 48px;
-  background-color: rgba(255, 255, 255, 0.028);
-  border: 1px solid rgba(201, 164, 92, 0.24);
-  color: var(--ivory);
+  background-color: var(--bg-cream);
+  border: 1px solid #d7cbb8;
+  color: var(--ink-espresso);
   font-size: max(1rem, 0.95em);
   line-height: 1.4;
   padding: 0.72rem 0.95rem;
   border-radius: 2px;
-  transition: border-color 0.25s ease, background-color 0.25s ease;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
 }
 
 .vayora-input::placeholder {
-  color: #7c7468;
+  color: #9b9183;
 }
 
 .vayora-input:hover {
-  border-color: rgba(201, 164, 92, 0.45);
+  border-color: #bfa678;
 }
 
 .vayora-input:focus {
-  border-color: var(--gold-champagne);
-  background-color: rgba(201, 164, 92, 0.05);
+  border-color: var(--gold-primary);
+  box-shadow: 0 0 0 3px rgba(212, 181, 114, 0.18);
+  background-color: #ffffff;
 }
 
 .vayora-input:is(:user-invalid, .user-invalid-fallback) {
-  border-color: var(--error-rose);
-  background-color: rgba(227, 135, 125, 0.06);
+  border-color: var(--error-crimson);
+  background-color: #fcf4f3;
 }
 
 .vayora-input:is(:user-invalid, .user-invalid-fallback) + .vayora-field-error {
@@ -198,12 +211,12 @@ dialog::backdrop {
 
 .vayora-field-error {
   display: none;
-  color: var(--error-rose);
+  color: var(--error-crimson);
   font-size: 0.8125rem;
   margin-top: 0.35rem;
 }
 
-/* Canonical visually-hidden utility for live announcements & honeypots */
+/* Canonical visually-hidden utility */
 .visually-hidden:where(:not(:focus-within, :active)) {
   position: absolute !important;
   clip-path: inset(50%) !important;
@@ -216,23 +229,21 @@ dialog::backdrop {
   white-space: nowrap !important;
 }
 
-/* Date picker & select contrast for dark theme */
 input[type="date"] {
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 select.vayora-input option {
-  background-color: #141413;
-  color: var(--ivory);
+  background-color: var(--bg-cream);
+  color: var(--ink-espresso);
 }
 
-/* Subtle horizontal ambient glow behind floating CTA */
 @media (prefers-reduced-motion: no-preference) {
   @keyframes gold-pulse-ring {
     0%,
     100% {
       transform: scale(1);
-      opacity: 0.45;
+      opacity: 0.55;
     }
     50% {
       transform: scale(1.18);

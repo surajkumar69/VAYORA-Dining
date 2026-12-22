@@ -59,17 +59,3 @@ export const inquirySchema = z.object({
 });
 
 export type InquiryPayload = z.infer<typeof inquirySchema>;
-
-export const chatRequestSchema = z.object({
-  messages: z
-    .array(
-      z.object({
-        role: z.enum(["user", "assistant"]),
-        content: z.string().trim().min(1).max(1500),
-      })
-    )
-    .min(1)
-    .max(24),
-  previousInteractionId: z.string().trim().max(200).optional().nullable(),
-  sessionId: z.string().trim().max(120).optional().nullable(),
-});

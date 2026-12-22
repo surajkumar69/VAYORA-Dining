@@ -12,13 +12,13 @@ interface RevealProps {
   y?: number;
 }
 
-export function LuxuryReveal({ children, className = "", delay = 0, y = 26 }: RevealProps) {
+export function LuxuryReveal({ children, className = "", delay = 0, y = 22 }: RevealProps) {
   return (
     <motion.div
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: "some" }}
-      transition={{ duration: 0.85, delay, ease: LUXURY_EASE }}
+      transition={{ duration: 0.78, delay, ease: LUXURY_EASE }}
       className={className}
     >
       {children}
@@ -50,14 +50,14 @@ export function SectionHeading({
       } ${className}`}
     >
       <motion.div
-        initial={{ opacity: 0, y: 12 }}
+        initial={{ opacity: 0, y: 10 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: "some" }}
-        transition={{ duration: 0.65, ease: LUXURY_EASE }}
+        transition={{ duration: 0.6, ease: LUXURY_EASE }}
         className={`mb-4 flex items-center gap-3 ${isCenter ? "justify-center" : "justify-start"}`}
       >
         {isCenter && <span className="gold-rule w-10" aria-hidden="true" />}
-        <span className="text-[11px] font-medium tracking-[0.28em] text-[#c9a45c] uppercase">
+        <span className="text-[11px] font-semibold tracking-[0.28em] text-[#9a742e] uppercase">
           {eyebrow}
         </span>
         <span
@@ -67,26 +67,87 @@ export function SectionHeading({
       </motion.div>
 
       <motion.h2
-        initial={{ opacity: 0, y: 20 }}
+        initial={{ opacity: 0, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: "some" }}
-        transition={{ duration: 0.8, delay: 0.08, ease: LUXURY_EASE }}
-        className="font-display text-4xl font-medium tracking-[0.015em] text-[#f5efe4] sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08]"
+        transition={{ duration: 0.75, delay: 0.06, ease: LUXURY_EASE }}
+        className="font-display text-4xl font-medium tracking-[0.01em] text-[#231d17] sm:text-5xl lg:text-[3.35rem] lg:leading-[1.08]"
       >
         {title}
       </motion.h2>
 
       {description && (
         <motion.p
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: "some" }}
-          transition={{ duration: 0.75, delay: 0.16, ease: LUXURY_EASE }}
-          className="mt-5 text-[15px] leading-[1.75] text-[#b6ada0] sm:text-base"
+          transition={{ duration: 0.7, delay: 0.14, ease: LUXURY_EASE }}
+          className="mt-5 text-[15.5px] leading-[1.78] text-[#5e564c] sm:text-base"
         >
           {description}
         </motion.p>
       )}
     </div>
+  );
+}
+
+interface PageHeroProps {
+  eyebrow: string;
+  title: string;
+  accentWord?: string;
+  description: string;
+  breadcrumb: string;
+}
+
+export function PageHero({
+  eyebrow,
+  title,
+  accentWord,
+  description,
+  breadcrumb,
+}: PageHeroProps) {
+  return (
+    <section className="relative overflow-hidden border-b border-[#e4d9c9] bg-gradient-to-b from-[#f3ece1] via-[#f8f3eb] to-[#faf6ef] py-16 sm:py-24">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-24 left-1/2 h-[380px] w-[720px] -translate-x-1/2 rounded-full bg-[#d4b572]/14 blur-[110px]"
+      />
+      <div className="relative mx-auto max-w-4xl px-6 text-center lg:px-8">
+        <nav aria-label="Breadcrumb" className="mb-5 text-[11px] tracking-[0.22em] text-[#7c7368] uppercase">
+          <span>Home</span>
+          <span className="mx-2 text-[#b68d40]" aria-hidden="true">
+            /
+          </span>
+          <span className="font-medium text-[#9a742e]">{breadcrumb}</span>
+        </nav>
+
+        <div className="mb-4 flex items-center justify-center gap-3">
+          <span className="gold-rule w-10" aria-hidden="true" />
+          <span className="text-[11px] font-semibold tracking-[0.3em] text-[#9a742e] uppercase">
+            {eyebrow}
+          </span>
+          <span className="gold-rule w-10" aria-hidden="true" />
+        </div>
+
+        <motion.h1
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.78, ease: LUXURY_EASE }}
+          className="font-display text-5xl leading-[1.06] font-medium text-[#231d17] sm:text-6xl lg:text-[4.25rem]"
+        >
+          {title}{" "}
+          {accentWord && <span className="text-gold-luxury italic">{accentWord}</span>}
+        </motion.h1>
+
+        <motion.p
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.75, delay: 0.12, ease: LUXURY_EASE }}
+          className="mx-auto mt-6 max-w-2xl text-[15.5px] leading-[1.8] text-[#5e564c] sm:text-[17px]"
+        >
+          {description}
+        </motion.p>
+      </div>
+    </section>
   );
 }

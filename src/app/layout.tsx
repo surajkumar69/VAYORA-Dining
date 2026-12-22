@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
 import { MotionConfig } from "framer-motion";
 import { RESTAURANT } from "@/data/restaurant";
+import { SiteShell } from "@/components/SiteShell";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -28,7 +29,7 @@ export const metadata: Metadata = {
     template: `%s | ${RESTAURANT.brandName}`,
   },
   description:
-    "Experience ultra-premium contemporary Indian vegetarian fine dining at VAYORA DINING. Heirloom flavours, seven-course tasting rituals, private dining, bespoke catering, and VAYORA AI concierge.",
+    "Experience light, serene luxury contemporary Indian vegetarian fine dining at VAYORA DINING. Explore our story, à la carte menu, signature dishes, gallery, private events, catering, and reservations.",
   keywords: [
     "VAYORA DINING",
     "luxury Indian restaurant",
@@ -62,8 +63,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#080808",
-  colorScheme: "dark",
+  themeColor: "#faf6ef",
+  colorScheme: "light",
 };
 
 export default function RootLayout({
@@ -76,14 +77,16 @@ export default function RootLayout({
       lang="en"
       className={`${cormorant.variable} ${jakarta.variable} scroll-smooth`}
     >
-      <body className="grain-surface min-h-screen bg-[#080808] text-[#f5efe4] antialiased selection:bg-[#c9a45c]/30 selection:text-[#f5efe4]">
+      <body className="paper-grain min-h-screen bg-[#faf6ef] text-[#231d17] antialiased selection:bg-[#d4b572]/35 selection:text-[#231d17]">
         <a
           href="#main-content"
-          className="visually-hidden fixed top-4 left-4 z-[100] rounded-sm bg-[#e6cb91] px-4 py-2 text-sm font-medium text-[#080808]"
+          className="visually-hidden fixed top-4 left-4 z-[100] rounded-sm bg-[#231d17] px-4 py-2 text-sm font-medium text-[#faf6ef]"
         >
           Skip to main content
         </a>
-        <MotionConfig reducedMotion="user">{children}</MotionConfig>
+        <MotionConfig reducedMotion="user">
+          <SiteShell>{children}</SiteShell>
+        </MotionConfig>
       </body>
     </html>
   );
