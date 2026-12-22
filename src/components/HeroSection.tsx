@@ -4,7 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { CalendarDays, UtensilsCrossed } from "lucide-react";
+import { CalendarDays, Gift, UtensilsCrossed } from "lucide-react";
 import { RESTAURANT } from "@/data/restaurant";
 import { LUXURY_EASE } from "./MotionPrimitives";
 
@@ -84,16 +84,16 @@ export function HeroSection() {
             {RESTAURANT.heroSubheadline}
           </motion.p>
 
-          {/* Two Elegant Primary CTAs */}
+          {/* Primary CTAs — Menu, Reservations & Gift Vouchers */}
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.85, delay: 0.36, ease: LUXURY_EASE }}
-            className="mt-9 flex w-full flex-col gap-3.5 sm:w-auto sm:flex-row"
+            className="mt-9 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap"
           >
             <Link
               href="/menu"
-              className="group inline-flex min-h-[52px] w-full items-center justify-center gap-2.5 rounded-sm bg-[#c9a96e] px-8 text-xs font-semibold tracking-[0.2em] text-[#171411] uppercase shadow-[0_14px_34px_rgba(201,169,110,0.24)] transition-all duration-300 hover:bg-[#e5cc99] sm:w-auto"
+              className="group inline-flex min-h-[50px] w-full items-center justify-center gap-2 rounded-sm bg-[#c9a96e] px-6 text-xs font-semibold tracking-[0.18em] text-[#171411] uppercase shadow-[0_14px_34px_rgba(201,169,110,0.24)] transition-all duration-300 hover:bg-[#e5cc99] sm:w-auto"
             >
               <UtensilsCrossed className="h-4 w-4 transition-transform duration-300 group-hover:scale-110" aria-hidden="true" />
               <span>Explore Our Menu</span>
@@ -101,10 +101,18 @@ export function HeroSection() {
 
             <Link
               href="/reservations"
-              className="group inline-flex min-h-[52px] w-full items-center justify-center gap-2.5 rounded-sm border border-[#c9a96e]/60 bg-white/[0.04] px-8 text-xs font-semibold tracking-[0.2em] text-[#f7f2e9] uppercase backdrop-blur-sm transition-all duration-300 hover:border-[#e5cc99] hover:bg-white/[0.1] sm:w-auto"
+              className="group inline-flex min-h-[50px] w-full items-center justify-center gap-2 rounded-sm border border-[#c9a96e]/60 bg-white/[0.04] px-6 text-xs font-semibold tracking-[0.18em] text-[#f7f2e9] uppercase backdrop-blur-sm transition-all duration-300 hover:border-[#e5cc99] hover:bg-white/[0.1] sm:w-auto"
             >
               <CalendarDays className="h-4 w-4 text-[#dfc38e] transition-transform duration-300 group-hover:scale-110" aria-hidden="true" />
               <span>Reserve a Table</span>
+            </Link>
+
+            <Link
+              href="/gift-vouchers"
+              className="group inline-flex min-h-[50px] w-full items-center justify-center gap-2 rounded-sm border border-[#c9a96e]/45 bg-[#c9a96e]/12 px-6 text-xs font-semibold tracking-[0.18em] text-[#e5cc99] uppercase backdrop-blur-sm transition-all duration-300 hover:border-[#e5cc99] hover:bg-[#c9a96e] hover:text-[#171411] sm:w-auto"
+            >
+              <Gift className="h-4 w-4 transition-transform duration-300 group-hover:scale-110" aria-hidden="true" />
+              <span>Gift Vouchers</span>
             </Link>
           </motion.div>
 
