@@ -8,7 +8,7 @@ import {
   Clock,
   Info,
   Loader2,
-  MessageCircle,
+  Phone,
   Users,
 } from "lucide-react";
 import { RESTAURANT } from "@/data/restaurant";
@@ -135,12 +135,6 @@ export function ReservationForm() {
     }
   };
 
-  const whatsappText = result
-    ? encodeURIComponent(
-        `Hello ${RESTAURANT.brandName}, reservation request ${result.confirmationCode} for ${result.summary.guests} guest(s) on ${result.summary.date} at ${result.summary.time} (${result.summary.seatingPreference}). Name: ${result.summary.guestName}.`
-      )
-    : "";
-
   return (
     <section className="bg-[#faf6ef] py-16 sm:py-24">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
@@ -249,13 +243,11 @@ export function ReservationForm() {
 
                   <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
                     <a
-                      href={`https://wa.me/${RESTAURANT.contact.whatsappNumber}?text=${whatsappText}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-sm bg-[#b68d40] px-6 text-xs font-semibold tracking-[0.2em] text-[#fffdf9] uppercase hover:bg-[#9a742e]"
+                      href={RESTAURANT.contact.phoneHref}
+                      className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-sm bg-[#c9a96e] px-6 text-xs font-semibold tracking-[0.2em] text-[#171411] uppercase hover:bg-[#e5cc99]"
                     >
-                      <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                      Confirm via WhatsApp
+                      <Phone className="h-4 w-4" aria-hidden="true" />
+                      Call Now ({RESTAURANT.contact.phoneDisplay})
                     </a>
                     <button
                       type="button"
@@ -293,7 +285,7 @@ export function ReservationForm() {
                       <label htmlFor="res-phone" className="mb-2 block text-[11px] font-semibold tracking-[0.18em] text-[#373028] uppercase">
                         Phone Number <span className="text-[#b68d40]" aria-hidden="true">*</span>
                       </label>
-                      <input id="res-phone" type="tel" required autoComplete="tel" inputMode="tel" pattern="[+]?[\d\s\-()]{7,22}" placeholder="+91 98XXX XXXXX" value={phone} onChange={(e) => setPhone(e.target.value)} data-error="res-phone-error" className="vayora-input" />
+                      <input id="res-phone" type="tel" required autoComplete="tel" inputMode="tel" pattern="[+]?[\d\s\-()]{7,22}" placeholder="+61 8766 62810" value={phone} onChange={(e) => setPhone(e.target.value)} data-error="res-phone-error" className="vayora-input" />
                       <span id="res-phone-error" className="vayora-field-error">Enter a valid contact number.</span>
                     </div>
                   </div>

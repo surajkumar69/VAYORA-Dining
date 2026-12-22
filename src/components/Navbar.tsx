@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { ChevronDown, Menu, MessageCircle, X } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
-import { MENU_CATEGORIES, RESTAURANT } from "@/data/restaurant";
+import { RESTAURANT } from "@/data/restaurant";
 import { VayoraLogo } from "./VayoraLogo";
 import { LUXURY_EASE } from "./MotionPrimitives";
 
@@ -21,11 +21,11 @@ const NAV_ITEMS: NavItem[] = [
   {
     label: "Our Menu",
     href: "/menu",
-    children: MENU_CATEGORIES.map((c) => ({
-      label: c.label,
-      href: `/menu?category=${c.id}`,
-      description: c.courseNumber,
-    })),
+    children: [
+      { label: "Complete Menu", href: "/menu", description: "All courses" },
+      { label: "Vegetarian Cuisine", href: "/menu?type=veg", description: "6 categories" },
+      { label: "Non-Vegetarian Cuisine", href: "/menu?type=non-veg", description: "6 categories" },
+    ],
   },
   { label: "Signature Dishes", href: "/signature-dishes" },
   { label: "Gallery", href: "/gallery" },

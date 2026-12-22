@@ -8,7 +8,7 @@ import { LuxuryReveal, PageHero } from "@/components/MotionPrimitives";
 export const metadata: Metadata = {
   title: "Signature Dishes",
   description:
-    "A dedicated culinary showcase of the signature vegetarian creations crafted at VAYORA DINING.",
+    "A dedicated culinary showcase of Vegetarian and Non-Vegetarian signature creations crafted at VAYORA DINING.",
 };
 
 export default function SignatureDishesPage() {
@@ -62,13 +62,34 @@ export default function SignatureDishesPage() {
                 </div>
 
                 <div className={`lg:col-span-6 ${reverse ? "lg:order-1" : ""}`}>
-                  <span
-                    className={`text-[11px] font-semibold tracking-[0.28em] uppercase ${
-                      isDark ? "text-[#dfc282]" : "text-[#9a742e]"
-                    }`}
-                  >
-                    Signature 0{idx + 1}
-                  </span>
+                  <div className="flex flex-wrap items-center gap-3">
+                    <span
+                      className={`text-[11px] font-semibold tracking-[0.28em] uppercase ${
+                        isDark ? "text-[#dfc282]" : "text-[#9a742e]"
+                      }`}
+                    >
+                      Signature 0{idx + 1}
+                    </span>
+                    <span
+                      className={`inline-flex items-center gap-1.5 rounded-sm border px-2 py-0.5 text-[10px] font-semibold tracking-[0.14em] uppercase ${
+                        dish.foodType === "veg"
+                          ? isDark
+                            ? "border-emerald-500/45 text-emerald-300"
+                            : "border-[#2e7d32]/50 text-[#2e7d32]"
+                          : isDark
+                          ? "border-rose-400/45 text-rose-300"
+                          : "border-[#a6302a]/50 text-[#a6302a]"
+                      }`}
+                    >
+                      <span
+                        className={`h-1.5 w-1.5 rounded-full ${
+                          dish.foodType === "veg" ? "bg-[#2e7d32]" : "bg-[#a6302a]"
+                        }`}
+                        aria-hidden="true"
+                      />
+                      {dish.foodType === "veg" ? "Vegetarian" : "Non-Vegetarian"}
+                    </span>
+                  </div>
                   <h2
                     className={`mt-3 font-display text-4xl leading-tight font-medium sm:text-5xl ${
                       isDark ? "text-[#f8f2e7]" : "text-[#231d17]"
@@ -82,7 +103,7 @@ export default function SignatureDishesPage() {
                     }`}
                   >
                     {RESTAURANT.currency.symbol}
-                    {dish.priceINR.toLocaleString(RESTAURANT.currency.locale)}
+                    {dish.priceUSD.toLocaleString(RESTAURANT.currency.locale)}
                   </p>
                   <p
                     className={`mt-5 text-[15.5px] leading-[1.82] ${

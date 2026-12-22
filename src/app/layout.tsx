@@ -29,13 +29,13 @@ export const metadata: Metadata = {
     template: `%s | ${RESTAURANT.brandName}`,
   },
   description:
-    "Contemporary Indian vegetarian fine dining at VAYORA DINING, Perth. Explore our menu, signature dishes, gallery, private dining, catering, gift vouchers, and reservations.",
+    "Contemporary Indian Fine Dining at VAYORA DINING, Perth — serving Vegetarian and Non-Vegetarian cuisine, signature dishes, private dining, gift vouchers in USD, and reservations.",
   keywords: [
     "VAYORA DINING",
     "Perth fine dining",
     "luxury Indian restaurant",
-    "vegetarian fine dining",
-    "tasting menu",
+    "contemporary Indian fine dining",
+    "vegetarian and non-vegetarian Indian restaurant",
     "private dining",
     "gift vouchers",
   ],

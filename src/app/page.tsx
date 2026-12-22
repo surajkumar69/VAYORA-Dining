@@ -20,8 +20,8 @@ export default function HomePage() {
     "@type": "Restaurant",
     name: RESTAURANT.brandName,
     description: RESTAURANT.heroSubheadline,
-    servesCuisine: ["Contemporary Indian", "Vegetarian", "Fine Dining"],
-    priceRange: "₹₹₹₹",
+    servesCuisine: ["Contemporary Indian", "Vegetarian", "Non-Vegetarian", "Fine Dining"],
+    priceRange: "$$$",
     telephone: RESTAURANT.contact.phoneDisplay,
     email: RESTAURANT.contact.email,
     acceptsReservations: "True",
@@ -70,9 +70,9 @@ export default function HomePage() {
             />
             <div className="mt-8 grid grid-cols-3 gap-4 border-y border-[#dfd3c0] py-6 sm:gap-6">
               <div>
-                <p className="font-display text-3xl text-[#8f6b28] sm:text-4xl">100%</p>
+                <p className="font-display text-3xl text-[#8f6b28] sm:text-4xl">Veg &amp; Non-Veg</p>
                 <p className="mt-1 text-[10px] font-medium tracking-[0.16em] text-[#72675a] uppercase sm:text-[10.5px]">
-                  Pure Vegetarian
+                  Dual Kitchen Craft
                 </p>
               </div>
               <div>
@@ -134,13 +134,24 @@ export default function HomePage() {
                         {dish.name}
                       </h3>
                       <span className="shrink-0 font-display text-xl font-semibold text-[#dfc38e]">
-                        ₹{dish.priceINR.toLocaleString("en-IN")}
+                        ${dish.priceUSD.toLocaleString("en-US")}
                       </span>
                     </div>
                     <p className="mt-2 text-sm leading-relaxed text-[#c8bdb0]">{dish.subtitle}</p>
-                    <div className="mt-auto flex items-center gap-2 pt-4 text-[10.5px] font-semibold tracking-[0.18em] text-[#dfc38e] uppercase">
-                      <Leaf className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>{dish.spiceLevel}</span>
+                    <div className="mt-auto flex items-center justify-between gap-2 pt-4 text-[10.5px] font-semibold tracking-[0.18em] text-[#dfc38e] uppercase">
+                      <span className="inline-flex items-center gap-1.5">
+                        <Leaf className="h-3.5 w-3.5" aria-hidden="true" />
+                        {dish.spiceLevel}
+                      </span>
+                      <span
+                        className={`rounded-sm border px-2 py-0.5 text-[9.5px] ${
+                          dish.foodType === "veg"
+                            ? "border-emerald-500/45 text-emerald-300"
+                            : "border-rose-400/45 text-rose-300"
+                        }`}
+                      >
+                        {dish.foodType === "veg" ? "Veg" : "Non-Veg"}
+                      </span>
                     </div>
                   </div>
                 </Link>
@@ -223,8 +234,8 @@ export default function HomePage() {
                 Premium <span className="text-gold-luxury italic">Gift Vouchers</span>
               </h2>
               <p className="mt-5 max-w-xl text-[15.5px] leading-[1.82] text-[#4e453b]">
-                Share an unhurried evening of candlelight, aroma, and warm vegetarian hospitality.
-                Personalize your digital keepsake preview and enquire directly with our concierge via WhatsApp.
+                Share an unhurried evening of candlelight, aroma, and warm Indian hospitality.
+                Personalize your digital keepsake preview in USD and enquire directly by phone or email.
               </p>
 
               <div className="mt-7 flex flex-wrap gap-2.5">
@@ -249,7 +260,7 @@ export default function HomePage() {
                 </Link>
               </div>
               <p className="mt-3 text-[11px] text-[#72675a]">
-                Sample configurable values · Enquiry via WhatsApp (no online payment)
+                Sample configurable USD values · Call or email enquiry (no online payment)
               </p>
 
               <div className="mt-8">
@@ -289,7 +300,7 @@ export default function HomePage() {
                         Gift Voucher
                       </span>
                       <p className="mt-2 font-display text-4xl leading-none font-semibold text-[#e5cc99]">
-                        ₹2,000
+                        $200
                       </p>
                     </div>
                   </div>

@@ -116,14 +116,26 @@ export function ContactClient() {
                 <div className="my-6 h-px bg-[#d4b572]/20" aria-hidden="true" />
 
                 <div className="space-y-3 text-sm">
-                  <a href={RESTAURANT.contact.phoneHref} className="flex items-center gap-3 text-[#f5efe4] hover:text-[#ebd298]">
-                    <Phone className="h-4 w-4 text-[#dfc282]" aria-hidden="true" />
-                    {RESTAURANT.contact.phoneDisplay}
+                  <a href={RESTAURANT.contact.phoneHref} className="flex items-center gap-3 text-[#f5efe4] hover:text-[#e5cc99]">
+                    <Phone className="h-4 w-4 text-[#dfc38e]" aria-hidden="true" />
+                    <span>
+                      {RESTAURANT.contact.phoneDisplay}{" "}
+                      <span className="text-[11px] text-[#b4a897]">(Voice Calling Only)</span>
+                    </span>
                   </a>
-                  <a href={`mailto:${RESTAURANT.contact.email}`} className="flex items-center gap-3 text-[#f5efe4] hover:text-[#ebd298]">
-                    <Mail className="h-4 w-4 text-[#dfc282]" aria-hidden="true" />
+                  <a href={`mailto:${RESTAURANT.contact.email}`} className="flex items-center gap-3 text-[#f5efe4] hover:text-[#e5cc99]">
+                    <Mail className="h-4 w-4 text-[#dfc38e]" aria-hidden="true" />
                     {RESTAURANT.contact.email}
                   </a>
+                  <div className="pt-2">
+                    <a
+                      href={RESTAURANT.contact.phoneHref}
+                      className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-sm bg-[#c9a96e] px-5 text-xs font-semibold tracking-[0.2em] text-[#171411] uppercase transition-colors hover:bg-[#e5cc99]"
+                    >
+                      <Phone className="h-4 w-4" aria-hidden="true" />
+                      Call Now
+                    </a>
+                  </div>
                 </div>
               </div>
 
@@ -179,7 +191,7 @@ export function ContactClient() {
                         <label htmlFor="c-phone" className="mb-2 block text-[11px] font-semibold tracking-[0.18em] text-[#373028] uppercase">
                           Phone (Optional)
                         </label>
-                        <input id="c-phone" type="tel" autoComplete="tel" placeholder="+91 98XXX XXXXX" value={phone} onChange={(e) => setPhone(e.target.value)} className="vayora-input" />
+                        <input id="c-phone" type="tel" autoComplete="tel" placeholder="+61 8766 62810" value={phone} onChange={(e) => setPhone(e.target.value)} className="vayora-input" />
                       </div>
                     </div>
 

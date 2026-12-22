@@ -310,7 +310,7 @@ export function ServicesClient() {
                   <label htmlFor="ev-phone" className="mb-1.5 block text-[11px] font-semibold tracking-[0.16em] text-[#373028] uppercase">
                     Phone
                   </label>
-                  <input id="ev-phone" type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} className="vayora-input" placeholder="+91 98XXX XXXXX" />
+                  <input id="ev-phone" type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} className="vayora-input" placeholder="+61 8766 62810" />
                 </div>
               </div>
               <div>

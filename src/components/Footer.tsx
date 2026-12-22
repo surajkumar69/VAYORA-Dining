@@ -53,7 +53,7 @@ export function Footer() {
             </Link>
             <p className="mt-4 max-w-xs text-sm leading-[1.82] text-[#bdb1a0]">
               {RESTAURANT.tagline}. A harmonious balance of warm ivory calm, deep obsidian
-              intimacy, and slow-simmered vegetarian heritage.
+              intimacy, and refined vegetarian &amp; non-vegetarian Indian cuisine.
             </p>
             <div className="mt-6 flex items-center gap-3">
               {[
@@ -119,21 +119,30 @@ export function Footer() {
                 {RESTAURANT.contact.city}, {RESTAURANT.contact.country}
               </p>
               <p>
-                <a href={RESTAURANT.contact.phoneHref} className="transition-colors hover:text-[#e5cc99]">
+                <a href={RESTAURANT.contact.phoneHref} className="font-medium text-[#f7f2e9] transition-colors hover:text-[#e5cc99]">
                   {RESTAURANT.contact.phoneDisplay}
                 </a>
+                <span className="block text-[10.5px] tracking-[0.12em] text-[#a59989] uppercase">
+                  Voice Calling Only
+                </span>
               </p>
               <p>
                 <a href={`mailto:${RESTAURANT.contact.email}`} className="transition-colors hover:text-[#e5cc99]">
                   {RESTAURANT.contact.email}
                 </a>
               </p>
-              <div className="pt-2">
+              <div className="flex flex-wrap gap-2.5 pt-2">
+                <a
+                  href={RESTAURANT.contact.phoneHref}
+                  className="inline-flex min-h-[42px] items-center rounded-sm bg-[#c9a96e] px-5 text-[11px] font-semibold tracking-[0.18em] text-[#171411] uppercase transition-colors hover:bg-[#e5cc99]"
+                >
+                  Call Now
+                </a>
                 <Link
                   href="/reservations"
-                  className="inline-flex min-h-[42px] items-center rounded-sm bg-[#c9a96e] px-5 text-[11px] font-semibold tracking-[0.2em] text-[#171411] uppercase transition-colors hover:bg-[#e5cc99]"
+                  className="inline-flex min-h-[42px] items-center rounded-sm border border-[#c9a96e]/50 px-4 text-[11px] font-semibold tracking-[0.16em] text-[#e5cc99] uppercase transition-colors hover:bg-white/8"
                 >
-                  Reserve a Table
+                  Reserve
                 </Link>
               </div>
             </div>
@@ -143,9 +152,9 @@ export function Footer() {
         <div className="gold-rule mt-14 mb-7" aria-hidden="true" />
 
         <div className="flex flex-col items-center justify-between gap-4 text-center text-xs text-[#a59989] sm:flex-row sm:text-left">
-          <p>&copy; 2026 {RESTAURANT.brandName}. All rights reserved.</p>
+          <p>&copy; 2016 VAYORA DINING. All rights reserved.</p>
           <p className="text-[11px] tracking-[0.06em]">
-            100% Vegetarian Contemporary Indian Fine Dining
+            Contemporary Indian Fine Dining
           </p>
           <a
             href="#main-content"

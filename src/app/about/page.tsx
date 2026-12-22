@@ -8,7 +8,7 @@ import { LuxuryReveal, PageHero, SectionHeading } from "@/components/MotionPrimi
 export const metadata: Metadata = {
   title: "About Us",
   description:
-    "Discover the story, culinary philosophy, pure vegetarian mission, and heartfelt hospitality behind VAYORA DINING.",
+    "Discover the story, culinary philosophy, vegetarian and non-vegetarian craft, and heartfelt hospitality behind VAYORA DINING.",
 };
 
 export default function AboutPage() {
@@ -34,9 +34,9 @@ export default function AboutPage() {
             </h2>
             <div className="mt-6 space-y-5 text-[15.5px] leading-[1.85] text-[#5e564c]">
               <p>
-                VAYORA DINING was conceived from a simple conviction: pure vegetarian Indian
-                cuisine deserves the same reverence, architectural stillness, and technical
-                precision accorded to the world&apos;s finest tasting rooms.
+                VAYORA DINING was conceived from a simple conviction: contemporary Indian cuisine
+                — both vegetarian and non-vegetarian — deserves architectural stillness, patient
+                craft, and heartfelt modern hospitality.
               </p>
               <p>
                 Drawing inspiration from India&apos;s enduring ethos of heartfelt hospitality —

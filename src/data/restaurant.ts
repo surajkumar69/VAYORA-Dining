@@ -2,29 +2,42 @@
  * ============================================================================
  * VAYORA DINING — Single Source of Truth (Configurable Restaurant Data)
  * ============================================================================
- * Replace the sample values below with verified client details prior to
- * production launch. Both the website UI and VAYORA Assistant read
- * exclusively from this file so menu prices, ingredients, allergens, hours,
- * and policies remain 100% synchronized and grounded.
+ * Replace the sample menu items, USD prices, hours, and policies below with
+ * client-approved final details prior to production launch. Both the website
+ * UI and the static VAYORA Assistant read strictly from this file.
  */
 
+export type FoodType = "veg" | "non-veg";
+
 export type MenuCategoryId =
-  | "signature-small-plates"
-  | "royal-mains"
-  | "heirloom-grains-breads"
-  | "artisan-desserts"
-  | "zero-proof-elixirs";
+  // Vegetarian Categories
+  | "veg-starters"
+  | "veg-mains"
+  | "veg-breads"
+  | "veg-rice-biryani"
+  | "veg-desserts"
+  | "veg-beverages"
+  // Non-Vegetarian Categories
+  | "nonveg-starters"
+  | "nonveg-chicken"
+  | "nonveg-mutton"
+  | "nonveg-seafood"
+  | "nonveg-mains"
+  | "nonveg-biryani";
 
 export interface MenuItem {
   id: string;
   name: string;
   subtitle: string;
+  foodType: FoodType;
   category: MenuCategoryId;
-  priceINR: number;
+  priceUSD: number;
   description: string;
   ingredients: string[];
   allergens: string[];
-  dietaryTags: Array<"Vegetarian" | "Vegan" | "Jain Option" | "Gluten-Free" | "Chef's Signature">;
+  dietaryTags: Array<
+    "Vegetarian" | "Non-Vegetarian" | "Vegan" | "Jain Option" | "Gluten-Free" | "Chef's Signature"
+  >;
   spiceLevel: "Mild" | "Medium" | "Bold" | "Sweet" | "Refreshing";
   pairingSuggestion: string;
   image: string;
@@ -34,6 +47,7 @@ export interface MenuItem {
 
 export interface MenuCategory {
   id: MenuCategoryId;
+  foodType: FoodType;
   label: string;
   tagline: string;
   courseNumber: string;
@@ -97,28 +111,30 @@ export const RESTAURANT = {
   brandName: "VAYORA DINING",
   shortName: "VAYORA",
   tagline: "Contemporary Indian Fine Dining",
-  heroHeadline: "Where Heritage Meets Silence & Gold",
+  copyrightYear: 2016,
+  heroHeadline: "Where Heritage Meets Light & Obsidian",
   heroSubheadline:
-    "An intimate sanctuary of elevated vegetarian Indian gastronomy — slow-simmered traditions, botanical artistry, and heartfelt modern hospitality.",
+    "An intimate sanctuary of elevated vegetarian and non-vegetarian Indian gastronomy — slow-simmered traditions, botanical artistry, and heartfelt modern hospitality.",
   announcement:
-    "Now accepting evening tasting-table reservations & private celebrations — Complimentary artisanal welcome elixir for confirmed bookings.",
+    "Now accepting evening tasting-table reservations & private celebrations — Call our concierge directly.",
   currency: {
-    code: "INR",
-    symbol: "₹",
-    locale: "en-IN",
+    code: "USD",
+    symbol: "$",
+    locale: "en-US",
   },
   contact: {
     locationName: "PB-Perth",
     addressLine1: "42/276 Beaufort Street",
     city: "Perth WA 6000",
     country: "Australia",
-    phoneDisplay: "+91 20 6740 8890",
-    phoneHref: "tel:+912067408890",
-    whatsappNumber: "912067408890",
+    // Voice calling ONLY — never used for WhatsApp
+    phoneDisplay: "+61 8766 62810",
+    phoneHref: "tel:+61876662810",
     email: "concierge@vayoradining.com",
     eventsEmail: "events@vayoradining.com",
     mapEmbedQuery: "42/276 Beaufort Street, Perth WA 6000, Australia",
-    mapUrl: "https://www.google.com/maps/search/?api=1&query=42%2F276+Beaufort+Street,+Perth+WA+6000,+Australia",
+    mapUrl:
+      "https://www.google.com/maps/search/?api=1&query=42%2F276+Beaufort+Street,+Perth+WA+6000,+Australia",
   },
   hours: [
     { days: "Tuesday – Friday", lunch: "12:30 PM – 3:00 PM", dinner: "7:00 PM – 11:00 PM" },
@@ -128,10 +144,11 @@ export const RESTAURANT = {
   policies: {
     dressCode: "Smart elegant or formal evening attire is warmly encouraged.",
     dietaryNote:
-      "100% vegetarian kitchen. Jain, vegan, and gluten-free adaptations are gladly prepared with advance notice when reserving.",
+      "We proudly serve both vegetarian and non-vegetarian contemporary Indian cuisine. Jain, vegan, and gluten-free adaptations are gladly prepared with advance notice.",
     reservationNote:
-      "Tables are held for 15 minutes past the reserved time. Live seating confirmation is issued by our concierge desk.",
-    cateringLeadTime: "Minimum 20 guests; please inquire at least 7 days prior to your celebration.",
+      "Tables are held for 15 minutes past the reserved time. Live seating confirmation is issued directly by our concierge desk.",
+    cateringLeadTime:
+      "Minimum 20 guests; please enquire at least 7 days prior to your celebration.",
     cancellationPolicy:
       "For parties of 6 or more, please notify us at least 24 hours ahead for complimentary rescheduling.",
   },
@@ -166,13 +183,13 @@ export const STORY_PILLARS = [
     number: "01",
     title: "Heirloom Sourcing",
     description:
-      "Single-origin Pampore saffron, wild Himalayan morels, heirloom grains, and seasonal farm produce harvested at peak aroma.",
+      "Single-origin saffron, wild Himalayan morels, coastal seafood, heritage cuts, and seasonal produce harvested at peak flavour.",
   },
   {
     number: "02",
     title: "Slow-Fire Craft",
     description:
-      "Patience defines our kitchen — 24-hour coal-simmered lentils, hand-pounded spice blends, and clarified aromatics without shortcuts.",
+      "Patience defines our kitchen — 24-hour coal-simmered lentils, slow-braised curries, hand-pounded spice blends, and clay-oven roasting.",
   },
   {
     number: "03",
@@ -182,55 +199,116 @@ export const STORY_PILLARS = [
   },
   {
     number: "04",
-    title: "Pure Vegetarian Luxury",
+    title: "Veg & Non-Veg Excellence",
     description:
-      "Dedicated exclusively to plant-forward and artisanal dairy gastronomy, crafted with reverence for Jain, vegan, and mindful palates.",
+      "Dedicated craftsmanship across both vegetarian and non-vegetarian Indian traditions, thoughtfully accommodating Jain, vegan, and gluten-free guests.",
   },
 ];
 
 export const MENU_CATEGORIES: MenuCategory[] = [
+  // Vegetarian Categories
   {
-    id: "signature-small-plates",
-    label: "Small Plates",
-    tagline: "Sculptural beginnings layered with contrast, spice, and botanical brightness.",
-    courseNumber: "Course I",
+    id: "veg-starters",
+    foodType: "veg",
+    label: "Starters",
+    tagline: "Sculptural vegetarian beginnings layered with texture, spice, and brightness.",
+    courseNumber: "Vegetarian",
   },
   {
-    id: "royal-mains",
-    label: "Royal Mains",
-    tagline: "Slow-simmered regional classics elevated with precision plating and deep aroma.",
-    courseNumber: "Course II",
+    id: "veg-mains",
+    foodType: "veg",
+    label: "Main Course",
+    tagline: "Slow-simmered vegetarian classics elevated with precision plating and deep aroma.",
+    courseNumber: "Vegetarian",
   },
   {
-    id: "heirloom-grains-breads",
-    label: "Grains & Breads",
-    tagline: "Aged basmati compositions and tandoor-kissed artisanal breads.",
-    courseNumber: "Course III",
+    id: "veg-breads",
+    foodType: "veg",
+    label: "Indian Breads",
+    tagline: "Flaky tandoor-kissed artisanal kulchas and heirloom grain flatbreads.",
+    courseNumber: "Vegetarian",
   },
   {
-    id: "artisan-desserts",
+    id: "veg-rice-biryani",
+    foodType: "veg",
+    label: "Rice & Biryani",
+    tagline: "Aged basmati rice infused with saffron, wild morels, and fragrant spices.",
+    courseNumber: "Vegetarian",
+  },
+  {
+    id: "veg-desserts",
+    foodType: "veg",
     label: "Desserts",
     tagline: "Delicate finishes infused with Kashmiri saffron, cardamom, and rose.",
-    courseNumber: "Course IV",
+    courseNumber: "Vegetarian",
   },
   {
-    id: "zero-proof-elixirs",
-    label: "Elixirs",
+    id: "veg-beverages",
+    foodType: "veg",
+    label: "Beverages",
     tagline: "Small-batch smoked botanicals, house syrups, and ceremonial zero-proof pours.",
-    courseNumber: "Pairing",
+    courseNumber: "Vegetarian",
+  },
+  // Non-Vegetarian Categories
+  {
+    id: "nonveg-starters",
+    foodType: "non-veg",
+    label: "Non-Vegetarian Starters",
+    tagline: "Charcoal-kissed kebabs and spiced coastal small plates from the clay oven.",
+    courseNumber: "Non-Vegetarian",
+  },
+  {
+    id: "nonveg-chicken",
+    foodType: "non-veg",
+    label: "Chicken Specialties",
+    tagline: "Tandoor-roasted poultry simmered in velvety heirloom tomato and spice reductions.",
+    courseNumber: "Non-Vegetarian",
+  },
+  {
+    id: "nonveg-mutton",
+    foodType: "non-veg",
+    label: "Mutton Specialties",
+    tagline: "Slow-braised royal lamb and goat preparations steeped in aromatic whole spices.",
+    courseNumber: "Non-Vegetarian",
+  },
+  {
+    id: "nonveg-seafood",
+    foodType: "non-veg",
+    label: "Seafood",
+    tagline: "Coastal-inspired tiger prawns and delicately spiced ocean catches.",
+    courseNumber: "Non-Vegetarian",
+  },
+  {
+    id: "nonveg-mains",
+    foodType: "non-veg",
+    label: "Non-Vegetarian Main Course",
+    tagline: "Rich regional gravies honoring North and South Indian culinary heritage.",
+    courseNumber: "Non-Vegetarian",
+  },
+  {
+    id: "nonveg-biryani",
+    foodType: "non-veg",
+    label: "Biryani",
+    tagline: "Dum-sealed fragrant basmati layered with tender saffron-marinated meats.",
+    courseNumber: "Non-Vegetarian",
   },
 ];
 
+/**
+ * Sample menu items — replace with client-approved dish names and USD pricing.
+ */
 export const MENU_ITEMS: MenuItem[] = [
+  // ================= VEGETARIAN =================
   {
     id: "lotus-stem-tart",
     name: "Lotus Stem Crisp & Wild Berry Chaat",
     subtitle: "Whipped yoghurt snow, dark tamarind glaze, 24k gold leaf",
-    category: "signature-small-plates",
-    priceINR: 780,
+    foodType: "veg",
+    category: "veg-starters",
+    priceUSD: 18,
     description:
       "Paper-thin caramelized lotus stem ribbons layered with aerated cardamom yoghurt mousse, aged tamarind reduction, seasonal berries, and ruby pomegranate pearls.",
-    ingredients: ["Lotus stem", "Strained yoghurt", "Tamarind", "Wild berries", "Pomegranate", "Edible gold leaf", "Chaat spices"],
+    ingredients: ["Lotus stem", "Strained yoghurt", "Tamarind", "Wild berries", "Pomegranate", "Edible gold leaf"],
     allergens: ["Dairy"],
     dietaryTags: ["Vegetarian", "Gluten-Free", "Chef's Signature"],
     spiceLevel: "Mild",
@@ -243,61 +321,46 @@ export const MENU_ITEMS: MenuItem[] = [
     id: "jackfruit-galouti",
     name: "Charred Jackfruit Galouti & Saffron Brioche",
     subtitle: "Crisp shallot lace, pomegranate reduction, smoked clove mist",
-    category: "signature-small-plates",
-    priceINR: 890,
+    foodType: "veg",
+    category: "veg-starters",
+    priceUSD: 19,
     description:
       "Melt-in-mouth tender jackfruit slow-braised with thirty-two roasted aromatics, pan-seared over saffron-brushed miniature brioche rounds with tart pomegranate gel.",
-    ingredients: ["Young jackfruit", "Saffron brioche", "Crispy shallots", "Pomegranate molasses", "Rose petals", "Roasted garam masala"],
+    ingredients: ["Young jackfruit", "Saffron brioche", "Crispy shallots", "Pomegranate molasses", "Rose petals"],
     allergens: ["Gluten", "Dairy"],
-    dietaryTags: ["Vegetarian", "Chef's Signature"],
+    dietaryTags: ["Vegetarian"],
     spiceLevel: "Medium",
     pairingSuggestion: "Smoked Kesar & Vetiver Elixir",
     image: "/images/dish-jackfruit-galouti.jpg",
     imageAlt: "Two charred jackfruit galouti medallions resting on saffron brioche with crispy shallots on black slate",
-    featured: true,
-  },
-  {
-    id: "heirloom-beet-tiki",
-    name: "Smoked Beetroot & Goat Cheese Mille-Feuille",
-    subtitle: "Pistachio praline dust, aged Kokum balsamic",
-    category: "signature-small-plates",
-    priceINR: 760,
-    description:
-      "Slow-roasted heirloom beetroot compressed into crisp golden layers with whipped artisanal chèvre, crushed Iranian pistachio, and tangy coastal kokum glaze.",
-    ingredients: ["Heirloom beetroot", "Artisanal goat cheese", "Pistachio", "Kokum reduction", "Micro-sorrel"],
-    allergens: ["Dairy", "Tree Nuts"],
-    dietaryTags: ["Vegetarian", "Gluten-Free", "Jain Option"],
-    spiceLevel: "Mild",
-    pairingSuggestion: "Cardamom & White Peach Spritz",
-    image: "/images/dish-lotus-tart.jpg",
-    imageAlt: "Layered vegetarian starter with vibrant ruby tones and delicate herb garnish on dark stone",
   },
   {
     id: "truffle-dal-vayora",
     name: "Smoked Black Truffle Dal Vayora",
     subtitle: "24-hour coal-simmered black urad, saffron cream, shaved truffle",
-    category: "royal-mains",
-    priceINR: 1180,
+    foodType: "veg",
+    category: "veg-mains",
+    priceUSD: 24,
     description:
-      "Our house emblem — whole black urad lentils slow-simmered over glowing charcoal for twenty-four hours, finished with cultured butter, saffron cream swirl, and shaved black truffle.",
-    ingredients: ["Black urad lentils", "Cultured butter", "Heirloom tomato", "Kashmiri saffron cream", "Black truffle", "Roasted fenugreek"],
+      "Whole black urad lentils slow-simmered over glowing charcoal for twenty-four hours, finished with cultured butter, saffron cream swirl, and shaved black truffle.",
+    ingredients: ["Black urad lentils", "Cultured butter", "Heirloom tomato", "Saffron cream", "Black truffle"],
     allergens: ["Dairy"],
-    dietaryTags: ["Vegetarian", "Gluten-Free", "Jain Option", "Chef's Signature"],
+    dietaryTags: ["Vegetarian", "Gluten-Free", "Jain Option"],
     spiceLevel: "Mild",
-    pairingSuggestion: "Saffron Truffle Kulcha",
+    pairingSuggestion: "Wild Mushroom & Truffle Kulcha",
     image: "/images/dish-paneer-roulade.jpg",
-    imageAlt: "Slow-simmered velvet curry served inside a matte black ceramic vessel with warm golden accents",
-    featured: true,
+    imageAlt: "Slow-simmered velvet lentil dish served in dark artisanal ceramic vessel",
   },
   {
     id: "malai-paneer-roulade",
     name: "Charcoal-Kissed Malai Paneer Roulade",
     subtitle: "Emerald pistachio-cardamom mousse, saffron cashew makhani",
-    category: "royal-mains",
-    priceINR: 1290,
+    foodType: "veg",
+    category: "veg-mains",
+    priceUSD: 26,
     description:
       "House-crafted velvet paneer rolled around an aromatic pistachio, green cardamom, and charred herb center, bathed in a silky amber saffron-cashew reduction.",
-    ingredients: ["Artisanal paneer", "Pistachio", "Green cardamom", "Cashew nuts", "Saffron", "Fenugreek leaves", "Edible gold leaf"],
+    ingredients: ["Artisanal paneer", "Pistachio", "Green cardamom", "Cashew nuts", "Saffron", "Fenugreek"],
     allergens: ["Dairy", "Tree Nuts"],
     dietaryTags: ["Vegetarian", "Gluten-Free", "Jain Option", "Chef's Signature"],
     spiceLevel: "Medium",
@@ -307,30 +370,32 @@ export const MENU_ITEMS: MenuItem[] = [
     featured: true,
   },
   {
-    id: "charred-aubergine-bharit",
-    name: "Ember-Roasted Aubergine & Smoked Peanut Bharit",
-    subtitle: "Heirloom millet crisps, cold-pressed sesame oil, garlic-chili oil",
-    category: "royal-mains",
-    priceINR: 940,
+    id: "truffle-kulcha",
+    name: "Wild Mushroom & Truffle Butter Kulcha",
+    subtitle: "Flaky tandoor leavened bread, aged cheddar snow, sea salt",
+    foodType: "veg",
+    category: "veg-breads",
+    priceUSD: 11,
     description:
-      "An elevated tribute to Maharashtra's timeless heritage — whole aubergine charred over live embers, folded with toasted peanuts, charred spring greens, and crisp bajra wafers.",
-    ingredients: ["Heirloom aubergine", "Roasted peanuts", "Spring onion", "Green chili", "Millet crisps", "Cold-pressed sesame oil"],
-    allergens: ["Peanuts", "Sesame"],
-    dietaryTags: ["Vegetarian", "Vegan", "Gluten-Free"],
-    spiceLevel: "Bold",
-    pairingSuggestion: "Heirloom Jowar & Black Garlic Bhakri",
+      "Hand-stretched sourdough kulcha stuffed with sautéed forest mushrooms and caramelized leek, blistered in our clay tandoor and brushed with black truffle ghee.",
+    ingredients: ["Refined wheat flour", "Forest mushrooms", "Aged cheddar", "Black truffle ghee", "Sea salt"],
+    allergens: ["Gluten", "Dairy"],
+    dietaryTags: ["Vegetarian"],
+    spiceLevel: "Mild",
+    pairingSuggestion: "Smoked Black Truffle Dal Vayora",
     image: "/images/dish-jackfruit-galouti.jpg",
-    imageAlt: "Fire-roasted Indian heirloom vegetarian dish presented on obsidian slate",
+    imageAlt: "Artisanal flaky tandoor bread accompaniment on dark stone",
   },
   {
     id: "gucchi-saffron-pulao",
     name: "Kashmiri Gucchi & Aged Saffron Pulao",
     subtitle: "Wild Himalayan morels, toasted pine nuts, rose-water steam",
-    category: "heirloom-grains-breads",
-    priceINR: 1650,
+    foodType: "veg",
+    category: "veg-rice-biryani",
+    priceUSD: 32,
     description:
-      "Two-year-aged long-grain basmati sealed under flaky saffron pastry with wild Kashmiri morel mushrooms, caramelized golden shallots, pine nuts, and delicate floral hydrosol.",
-    ingredients: ["Aged basmati rice", "Himalayan gucchi morels", "Pampore saffron", "Pine nuts", "Rose water", "Clarified ghee", "Whole spices"],
+      "Two-year-aged long-grain basmati sealed under flaky saffron pastry with wild Kashmiri morel mushrooms, caramelized golden shallots, pine nuts, and delicate floral steam.",
+    ingredients: ["Aged basmati rice", "Himalayan gucchi morels", "Saffron", "Pine nuts", "Rose water", "Ghee"],
     allergens: ["Dairy", "Tree Nuts"],
     dietaryTags: ["Vegetarian", "Gluten-Free", "Chef's Signature"],
     spiceLevel: "Mild",
@@ -340,54 +405,144 @@ export const MENU_ITEMS: MenuItem[] = [
     featured: true,
   },
   {
-    id: "truffle-kulcha",
-    name: "Wild Mushroom & Truffle Butter Kulcha",
-    subtitle: "Flaky tandoor leavened bread, aged cheddar snow, sea salt",
-    category: "heirloom-grains-breads",
-    priceINR: 520,
-    description:
-      "Hand-stretched sourdough kulcha stuffed with sautéed forest mushrooms and caramelized leek, blistered in our clay tandoor and brushed with black truffle ghee.",
-    ingredients: ["Refined wheat flour", "Forest mushrooms", "Aged cheddar", "Black truffle ghee", "Flaky sea salt", "Coriander"],
-    allergens: ["Gluten", "Dairy"],
-    dietaryTags: ["Vegetarian"],
-    spiceLevel: "Mild",
-    pairingSuggestion: "Smoked Black Truffle Dal Vayora",
-    image: "/images/dish-jackfruit-galouti.jpg",
-    imageAlt: "Artisanal flaky flatbread accompaniment with delicate herbs",
-  },
-  {
     id: "pistachio-rasmalai",
     name: "Saffron Pistachio Tres Leches Rasmalai",
     subtitle: "Spun golden sugar tuile, rose petals, 24k gold leaf",
-    category: "artisan-desserts",
-    priceINR: 690,
+    foodType: "veg",
+    category: "veg-desserts",
+    priceUSD: 16,
     description:
-      "Our signature couture finale — pillowy cardamom sponge steeped in three infusions of saffron, roasted pistachio, and evaporated milk, crowned with delicate spun sugar.",
-    ingredients: ["Milk solids", "Pampore saffron", "Roasted pistachios", "Green cardamom", "Damask rose petals", "Spun sugar", "Edible gold leaf"],
+      "Pillowy cardamom sponge steeped in three infusions of saffron, roasted pistachio, and evaporated milk, crowned with delicate spun sugar and rose petals.",
+    ingredients: ["Milk solids", "Pampore saffron", "Roasted pistachios", "Cardamom", "Rose petals", "Spun sugar"],
     allergens: ["Dairy", "Tree Nuts", "Gluten"],
     dietaryTags: ["Vegetarian", "Chef's Signature"],
     spiceLevel: "Sweet",
-    pairingSuggestion: "Single-Origin Filter Kaapi Affogato",
+    pairingSuggestion: "Smoked Kesar & Vetiver Elixir",
     image: "/images/dish-pistachio-rasmalai.jpg",
-    imageAlt: "Saffron Pistachio Tres Leches Rasmalai with spun sugar tuile, rose petals, and 24k gold leaf",
-    featured: true,
+    imageAlt: "Saffron Pistachio Tres Leches Rasmalai with spun golden sugar tuile, rose petals, and 24k gold leaf",
   },
   {
     id: "smoked-kesar-elixir",
     name: "Smoked Kesar & Vetiver Elixir",
     subtitle: "Zero-proof saffron infusion, blood orange, aromatic smoke",
-    category: "zero-proof-elixirs",
-    priceINR: 540,
+    foodType: "veg",
+    category: "veg-beverages",
+    priceUSD: 14,
     description:
-      "A luminous amber zero-proof aperitif uniting Kashmiri saffron threads, wild khus (vetiver) distillate, clarified blood orange, and a whisper of charred cinnamon smoke.",
+      "A luminous amber zero-proof aperitif uniting Kashmiri saffron threads, wild vetiver distillate, clarified blood orange, and a whisper of charred cinnamon smoke.",
     ingredients: ["Pampore saffron", "Vetiver (khus) hydrosol", "Blood orange", "Cinnamon smoke", "Cane nectar"],
     allergens: [],
-    dietaryTags: ["Vegetarian", "Vegan", "Gluten-Free", "Jain Option", "Chef's Signature"],
+    dietaryTags: ["Vegetarian", "Vegan", "Gluten-Free", "Jain Option"],
     spiceLevel: "Refreshing",
     pairingSuggestion: "Lotus Stem Crisp & Wild Berry Chaat",
     image: "/images/dish-saffron-elixir.jpg",
     imageAlt: "Smoked Kesar and Vetiver Elixir glowing amber in a crystal coupe glass with rising smoke",
+  },
+
+  // ================= NON-VEGETARIAN =================
+  {
+    id: "angara-chicken-tikka",
+    name: "Smoked Cardamom Chicken Tikka",
+    subtitle: "Charcoal-grilled morsels, saffron yoghurt marinade, mint chutney",
+    foodType: "non-veg",
+    category: "nonveg-starters",
+    priceUSD: 22,
+    description:
+      "Free-range chicken thighs marinated overnight in strained yoghurt, green cardamom, charred garlic, and Kashmiri chili, blistered cleanly inside our clay tandoor.",
+    ingredients: ["Chicken thigh", "Strained yoghurt", "Kashmiri chili", "Green cardamom", "Charred garlic", "Mint"],
+    allergens: ["Dairy"],
+    dietaryTags: ["Non-Vegetarian", "Gluten-Free"],
+    spiceLevel: "Medium",
+    pairingSuggestion: "Smoked Kesar & Vetiver Elixir",
+    image: "/images/dish-butter-chicken.jpg",
+    imageAlt: "Charcoal-grilled Indian spiced chicken appetizer served with warm saffron glaze",
+  },
+  {
+    id: "smoked-butter-chicken",
+    name: "Smoked Butter Chicken Supreme",
+    subtitle: "Tandoor-charred chicken, heirloom tomato-cashew makhani, kasuri methi",
+    foodType: "non-veg",
+    category: "nonveg-chicken",
+    priceUSD: 28,
+    description:
+      "Our signature royal chicken course — smoky tandoor-seared chicken nestled in a velvety roasted tomato, cashew, and cultured butter sauce scented with toasted fenugreek.",
+    ingredients: ["Chicken", "Heirloom tomato", "Cashew nuts", "Cultured butter", "Cream", "Fenugreek leaves"],
+    allergens: ["Dairy", "Tree Nuts"],
+    dietaryTags: ["Non-Vegetarian", "Gluten-Free", "Chef's Signature"],
+    spiceLevel: "Mild",
+    pairingSuggestion: "Wild Mushroom & Truffle Butter Kulcha",
+    image: "/images/dish-butter-chicken.jpg",
+    imageAlt: "Smoked Butter Chicken Supreme in velvety amber-crimson sauce inside obsidian ceramic bowl",
     featured: true,
+  },
+  {
+    id: "kashmiri-lamb-rogan-josh",
+    name: "Kashmiri Lamb Rogan Josh",
+    subtitle: "Slow-braised lamb shank, crimson Kashmiri chili & saffron reduction",
+    foodType: "non-veg",
+    category: "nonveg-mutton",
+    priceUSD: 34,
+    description:
+      "Tender bone-in lamb slowly braised over low embers with Kashmiri red chilies, fennel, dry ginger, saffron threads, and aromatic whole spices.",
+    ingredients: ["Lamb", "Kashmiri chili", "Saffron", "Fennel seed", "Dry ginger", "Crispy shallots"],
+    allergens: [],
+    dietaryTags: ["Non-Vegetarian", "Gluten-Free", "Chef's Signature"],
+    spiceLevel: "Bold",
+    pairingSuggestion: "Awadhi Dum Saffron Biryani",
+    image: "/images/dish-lamb-rogan-josh.jpg",
+    imageAlt: "Kashmiri Lamb Rogan Josh slow-braised in rich crimson saffron gravy inside a hammered dark handi",
+    featured: true,
+  },
+  {
+    id: "tandoori-king-prawns",
+    name: "Charred Saffron Tandoori King Prawns",
+    subtitle: "Jumbo coastal prawns, saffron-garlic butter, charred lemon",
+    foodType: "non-veg",
+    category: "nonveg-seafood",
+    priceUSD: 36,
+    description:
+      "Plump jumbo king prawns brushed with saffron-infused garlic butter and coastal spices, flash-charred over live embers for delicate sweetness and smoky depth.",
+    ingredients: ["King prawns", "Saffron butter", "Garlic", "Ajwain", "Lemon", "Coastal spices"],
+    allergens: ["Shellfish", "Dairy"],
+    dietaryTags: ["Non-Vegetarian", "Gluten-Free"],
+    spiceLevel: "Medium",
+    pairingSuggestion: "Smoked Kesar & Vetiver Elixir",
+    image: "/images/dish-tandoori-prawns.jpg",
+    imageAlt: "Charred Saffron Tandoori King Prawns plated with lime gel and fennel on matte basalt plate",
+  },
+  {
+    id: "malabar-coast-curry",
+    name: "Malabar Spiced Coastal Fish Moilee",
+    subtitle: "Fresh white fish, toasted coconut emulsion, curry leaf oil",
+    foodType: "non-veg",
+    category: "nonveg-mains",
+    priceUSD: 32,
+    description:
+      "Line-caught seasonal white fish gently poached in a delicate golden coconut milk broth tempered with crisp curry leaves, green chili, and crushed black pepper.",
+    ingredients: ["Seasonal fish", "Coconut milk", "Curry leaves", "Turmeric", "Ginger", "Green chili"],
+    allergens: ["Fish"],
+    dietaryTags: ["Non-Vegetarian", "Gluten-Free"],
+    spiceLevel: "Mild",
+    pairingSuggestion: "Kashmiri Gucchi & Aged Saffron Pulao",
+    image: "/images/dish-tandoori-prawns.jpg",
+    imageAlt: "Contemporary Indian coastal seafood dish on matte dark plate",
+  },
+  {
+    id: "awadhi-dum-biryani",
+    name: "Awadhi Dum Lamb & Saffron Biryani",
+    subtitle: "Sealed basmati layers, braised lamb, kewra mist, mint raita",
+    foodType: "non-veg",
+    category: "nonveg-biryani",
+    priceUSD: 35,
+    description:
+      "Long-grain aged basmati rice and saffron-braised lamb slow-cooked under a sealed pastry lid (dum), finished with fried golden onions, mint, and rose essence.",
+    ingredients: ["Aged basmati rice", "Braised lamb", "Saffron", "Ghee", "Caramelized onions", "Mint"],
+    allergens: ["Dairy"],
+    dietaryTags: ["Non-Vegetarian", "Gluten-Free"],
+    spiceLevel: "Medium",
+    pairingSuggestion: "Smoked Kesar & Vetiver Elixir",
+    image: "/images/dish-gucchi-pulao.jpg",
+    imageAlt: "Fragrant saffron-layered dum biryani served in a matte black stone handi with hammered brass lid",
   },
 ];
 
@@ -396,13 +551,13 @@ export const EXPERIENCES_AND_OFFERS: ExperienceOffer[] = [
     id: "seven-course-tasting",
     eyebrow: "Signature Evening Ritual",
     title: "The Golden Arc — Seven-Course Tasting",
-    priceNote: "₹4,200 per guest (excludes taxes)",
+    priceNote: "$95 per guest (excludes taxes)",
     description:
-      "A curated chronological journey across India's culinary regions — from amuse-bouche chaat pearls and coal-smoked dals to artisanal saffron desserts, paired with botanical elixirs.",
+      "A curated journey across India's culinary regions available in both Vegetarian and Non-Vegetarian editions — paired with zero-proof botanical elixirs.",
     highlights: [
-      "Seven handcrafted vegetarian courses",
-      "Optional Jain & vegan tasting choreography",
-      "Zero-proof botanical pairing available (+₹1,600)",
+      "Vegetarian & Non-Vegetarian tasting options",
+      "Optional Jain & vegan choreography",
+      "Zero-proof botanical pairing available (+$35)",
       "Advance table reservation recommended",
     ],
     ctaLabel: "Reserve Tasting Table",
@@ -412,11 +567,11 @@ export const EXPERIENCES_AND_OFFERS: ExperienceOffer[] = [
     id: "midday-royal-table",
     eyebrow: "Weekday Lunch Edition",
     title: "Executive Heritage Lunch",
-    priceNote: "₹1,650 per guest · Tue–Fri",
+    priceNote: "$45 per guest · Tue–Fri",
     description:
       "A composed three-course business or leisure luncheon celebrating comforting slow-simmered dishes, crisp small plates, heirloom breads, and artisanal dessert.",
     highlights: [
-      "Choice of starter, royal main & dessert",
+      "Choice of Veg or Non-Veg starter & main",
       "Complimentary welcome kokum-saffron cooler",
       "Quiet acoustics & swift 60-minute service",
     ],
@@ -433,7 +588,7 @@ export const EXPERIENCES_AND_OFFERS: ExperienceOffer[] = [
     highlights: [
       "Reserved candlelit alcove seating",
       "Personalized calligraphy menu card",
-      "Chef's celebratory mithai & sparkler finish",
+      "Chef's celebratory mithai finish",
     ],
     ctaLabel: "Plan Your Evening",
     ctaHref: "/reservations",
@@ -443,33 +598,39 @@ export const EXPERIENCES_AND_OFFERS: ExperienceOffer[] = [
 export const WHY_CHOOSE_VAYORA = [
   {
     number: "01",
-    title: "100% Vegetarian Fine Dining",
-    description: "Every broth, stock, reduction, and dessert is crafted exclusively within a pure vegetarian kitchen honoring Jain and vegan sensibilities.",
+    title: "Vegetarian & Non-Vegetarian Craft",
+    description:
+      "Equally devoted to delicate plant-forward Indian classics and slow-braised royal poultry, lamb, and coastal seafood.",
   },
   {
     number: "02",
     title: "Uncompromising Ingredient Provenance",
-    description: "We partner directly with heirloom spice growers, orchardists, and small-batch dairy artisans across India.",
+    description:
+      "We partner with heirloom spice growers, orchardists, and trusted local producers across Australia and India.",
   },
   {
     number: "03",
     title: "Intimate Acoustic Architecture",
-    description: "Matte charcoal acoustics, candlelight, and generous table spacing ensure effortless private conversation.",
+    description:
+      "Warm ivory calm, candlelit obsidian textures, and generous table spacing ensure effortless private conversation.",
   },
   {
     number: "04",
     title: "Bespoke Event & Catering Mastery",
-    description: "From 12-guest private boardroom dinners to 300-guest luxury celebrations delivered with full brass serviceware.",
+    description:
+      "From 12-guest private boardroom dinners to 300-guest luxury celebrations delivered with full brass serviceware.",
   },
   {
     number: "05",
     title: "VAYORA Assistant",
-    description: "Instant rule-based guidance on menu courses, signature dishes, allergens, hours, services, and booking links — right in your browser.",
+    description:
+      "Instant rule-based guidance on veg & non-veg menus, gift vouchers in USD, hours, services, and contact details.",
   },
   {
     number: "06",
     title: "Warm, Unhurried Hospitality",
-    description: "Attentive table pacing shaped around your evening — never rushed, deeply personal, effortlessly refined.",
+    description:
+      "Attentive table pacing shaped around your evening — never rushed, deeply personal, effortlessly refined.",
   },
 ];
 
@@ -481,7 +642,12 @@ export const PRIVATE_SPACES: PrivateSpace[] = [
     setting: "Private Monolithic Marble Table",
     description:
       "Enclosed behind fluted smoked-glass doors, complete with dedicated butler service, custom lighting mood, and bespoke tasting menus printed with your guest names.",
-    features: ["Dedicated sommelier & steward", "Bespoke printed menus", "Integrated AV for presentations", "Custom floral styling on request"],
+    features: [
+      "Dedicated steward service",
+      "Bespoke printed Veg & Non-Veg menus",
+      "Integrated AV for presentations",
+      "Custom floral styling on request",
+    ],
   },
   {
     id: "gilded-room",
@@ -490,7 +656,12 @@ export const PRIVATE_SPACES: PrivateSpace[] = [
     setting: "Semi-Private Celebration Wing",
     description:
       "Designed for milestone anniversaries, intimate engagement dinners, and executive hosting with curated live-plated courses and signature zero-proof elixir bars.",
-    features: ["Private arrival foyer", "Multi-course plated or family-style feasts", "Live zero-proof elixir station", "Dedicated event coordinator"],
+    features: [
+      "Private arrival foyer",
+      "Multi-course plated or family-style feasts",
+      "Live zero-proof elixir station",
+      "Dedicated event coordinator",
+    ],
   },
 ];
 
@@ -500,11 +671,12 @@ export const CATERING_PACKAGES: CateringPackage[] = [
     tier: "Tier I",
     title: "Classic Heritage Feast",
     minGuests: 20,
-    pricePerGuestNote: "Custom quote on inquiry",
-    summary: "Ideal for intimate family gatherings, pujas, and executive luncheons hosted at your venue.",
+    pricePerGuestNote: "Custom quote on enquiry",
+    summary:
+      "Ideal for intimate family gatherings, cultural celebrations, and executive luncheons hosted at your venue.",
     inclusions: [
-      "2 artisanal small plates & 1 welcome cooler",
-      "3 signature royal mains & aged pulao",
+      "2 artisanal starters (Veg & Non-Veg choices)",
+      "3 signature mains & fragrant rice",
       "Assorted tandoor breads & accompaniments",
       "1 heritage dessert selection",
     ],
@@ -514,11 +686,12 @@ export const CATERING_PACKAGES: CateringPackage[] = [
     tier: "Tier II · Most Requested",
     title: "The Royal Vayora Experience",
     minGuests: 40,
-    pricePerGuestNote: "Custom quote on inquiry",
-    summary: "Complete luxury catering featuring hammered brass presentation, live stations, and uniformed hospitality stewards.",
+    pricePerGuestNote: "Custom quote on enquiry",
+    summary:
+      "Complete luxury catering featuring hammered brass presentation, live stations, and uniformed hospitality stewards.",
     inclusions: [
-      "4 sculptural small plates with live chaat counter",
-      "4 slow-simmered royal mains & gucchi pulao",
+      "4 sculptural starters (Veg & Non-Veg)",
+      "4 slow-simmered royal mains & dum biryani",
       "Artisanal saffron-infused dessert quartet",
       "Brass chafing setup, linen & service team",
     ],
@@ -529,11 +702,12 @@ export const CATERING_PACKAGES: CateringPackage[] = [
     tier: "In-House Buyout",
     title: "Celebration at Vayora",
     minGuests: 20,
-    pricePerGuestNote: "Custom quote on inquiry",
-    summary: "Host your occasion entirely inside our matte-black and gold dining sanctuary with curated lighting, florals, and bespoke tasting service.",
+    pricePerGuestNote: "Custom quote on enquiry",
+    summary:
+      "Host your occasion entirely inside our dual-tone dining sanctuary with curated lighting, florals, and bespoke tasting service.",
     inclusions: [
       "Exclusive salon or full restaurant reservation",
-      "Multi-course plated menu or royal thali service",
+      "Multi-course plated menu or royal feast service",
       "Curated zero-proof elixir pairing bar",
       "Candlelight styling & personalized keepsake menus",
     ],
@@ -544,7 +718,7 @@ export const TESTIMONIALS: Testimonial[] = [
   {
     id: "t1",
     quote:
-      "Every course arrives like a quiet work of art. The Smoked Black Truffle Dal and Saffron Pistachio Rasmalai redefined what vegetarian fine dining feels like.",
+      "From the Smoked Butter Chicken Supreme to the Saffron Pistachio Rasmalai, every course arrives like a quiet work of art.",
     guestName: "Ananya Deshmukh",
     occasion: "Anniversary Dinner · Configurable Guest Review",
     rating: 5,
@@ -552,7 +726,7 @@ export const TESTIMONIALS: Testimonial[] = [
   {
     id: "t2",
     quote:
-      "From the candlelit calm to the attentiveness toward our Jain dietary requests, VAYORA carried warmth and restraint in equal measure.",
+      "Our table ordered both the Kashmiri Lamb Rogan Josh and the Malai Paneer Roulade — every guest, vegetarian and non-vegetarian alike, was delighted.",
     guestName: "Rohan & Meera Kulkarni",
     occasion: "Private Family Celebration · Configurable Guest Review",
     rating: 5,
@@ -560,7 +734,7 @@ export const TESTIMONIALS: Testimonial[] = [
   {
     id: "t3",
     quote:
-      "We hosted our executive leadership dinner in The Obsidian Salon. Unhurried pacing, remarkable elixirs, and unforgettable plating made it our finest evening in the city.",
+      "We hosted our executive leadership dinner in The Obsidian Salon. Unhurried pacing, remarkable elixirs, and unforgettable plating made it our finest evening in Perth.",
     guestName: "Vikramaditya Mehta",
     occasion: "Corporate Hosting · Configurable Guest Review",
     rating: 5,
@@ -578,10 +752,10 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: "g2",
-    title: "Charcoal-Kissed Malai Paneer Roulade",
+    title: "Smoked Butter Chicken Supreme",
     category: "Cuisine",
-    image: "/images/dish-paneer-roulade.jpg",
-    alt: "Sliced malai paneer roulade with pistachio filling in saffron sauce",
+    image: "/images/dish-butter-chicken.jpg",
+    alt: "Smoked butter chicken in velvety amber sauce with gold-rimmed obsidian bowl",
     span: "wide",
   },
   {
@@ -594,10 +768,10 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: "g4",
-    title: "Kashmiri Gucchi & Aged Saffron Pulao",
-    category: "Ambience",
-    image: "/images/dish-gucchi-pulao.jpg",
-    alt: "Kashmiri Gucchi and aged saffron pulao in matte black stone handi with brass lid",
+    title: "Kashmiri Lamb Rogan Josh",
+    category: "Cuisine",
+    image: "/images/dish-lamb-rogan-josh.jpg",
+    alt: "Slow-braised Kashmiri lamb rogan josh inside hammered dark vessel",
     span: "standard",
   },
   {
@@ -610,14 +784,22 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: "g6",
-    title: "Charred Jackfruit Galouti",
+    title: "Charred Saffron Tandoori King Prawns",
     category: "Cuisine",
-    image: "/images/dish-jackfruit-galouti.jpg",
-    alt: "Charred jackfruit galouti on miniature saffron brioche discs",
-    span: "standard",
+    image: "/images/dish-tandoori-prawns.jpg",
+    alt: "Tandoori king prawns garnished with lime gel and fennel on dark basalt plate",
+    span: "wide",
   },
   {
     id: "g7",
+    title: "Kashmiri Gucchi & Aged Saffron Pulao",
+    category: "Ambience",
+    image: "/images/dish-gucchi-pulao.jpg",
+    alt: "Kashmiri Gucchi and aged saffron pulao in matte black stone handi with brass lid",
+    span: "standard",
+  },
+  {
+    id: "g8",
     title: "Saffron Pistachio Tres Leches Rasmalai",
     category: "Craft",
     image: "/images/dish-pistachio-rasmalai.jpg",
@@ -628,9 +810,9 @@ export const GALLERY_ITEMS: GalleryItem[] = [
 
 export const FAQS: FAQItem[] = [
   {
-    question: "Is VAYORA DINING exclusively vegetarian?",
+    question: "Do you serve both vegetarian and non-vegetarian cuisine?",
     answer:
-      "Yes. Our entire kitchen is 100% vegetarian. We gladly craft Jain (no onion, no garlic, no root vegetables), vegan, and gluten-free variations with advance notice during reservation.",
+      "Yes. VAYORA DINING offers distinct Vegetarian and Non-Vegetarian menu selections, with standard Veg and Non-Veg indicators on every dish. Jain, vegan, and gluten-free adaptations are also prepared with advance notice.",
   },
   {
     question: "How far in advance should I reserve a table?",
@@ -640,7 +822,7 @@ export const FAQS: FAQItem[] = [
   {
     question: "Do you offer allergen information for each dish?",
     answer:
-      "Yes. Common allergens including dairy, tree nuts, peanuts, gluten, and sesame are listed on every menu item and summarized through VAYORA Assistant. Please inform your steward of any severe allergies upon arrival.",
+      "Yes. Common allergens including dairy, tree nuts, shellfish, fish, gluten, and peanuts are listed on every menu item. Please inform your steward of any severe allergies upon arrival.",
   },
   {
     question: "Can we host private dinners or off-site catering?",
@@ -650,13 +832,12 @@ export const FAQS: FAQItem[] = [
   {
     question: "What is the dress code and parking arrangement?",
     answer:
-      "Smart elegant or formal evening attire is warmly encouraged. Street and nearby parking details for Beaufort Street, Perth can be confirmed with our team prior to arrival.",
+      "Smart elegant or formal evening attire is warmly encouraged. Street and nearby parking details for Beaufort Street, Perth can be confirmed by calling our team prior to arrival.",
   },
 ];
 
 /* --------------------------------------------------------------------------
- * Configurable Gift Voucher Settings (Sample Amounts & Policies)
- * Update amounts, validity, and terms to match the client's final offering.
+ * Configurable Gift Voucher Settings (USD Sample Denominations)
  * -------------------------------------------------------------------------- */
 export interface GiftVoucherAmountOption {
   value: number;
@@ -667,30 +848,30 @@ export interface GiftVoucherAmountOption {
 
 export const GIFT_VOUCHER_CONFIG = {
   isSampleConfigurable: true,
-  minCustomAmount: 500,
-  maxCustomAmount: 50000,
+  minCustomAmount: 25,
+  maxCustomAmount: 2000,
   validityNote: "Validity period & redemption terms are confirmed upon issuance by our concierge.",
   amounts: [
     {
-      value: 500,
-      label: "₹500",
-      tagline: "A thoughtful token of warmth for artisanal elixirs & small plates.",
+      value: 50,
+      label: "$50",
+      tagline: "A thoughtful token of warmth for artisanal elixirs & starters.",
     },
     {
-      value: 1000,
-      label: "₹1,000",
-      tagline: "Ideal for an intimate starter, dessert, or celebratory pairing.",
+      value: 100,
+      label: "$100",
+      tagline: "Ideal for an intimate dinner course or celebratory pairing.",
     },
     {
-      value: 2000,
-      label: "₹2,000",
-      tagline: "A gracious gesture toward a composed lunch or dinner for two.",
+      value: 200,
+      label: "$200",
+      tagline: "A gracious gesture toward a composed tasting evening for two.",
       featured: true,
     },
     {
-      value: 5000,
-      label: "₹5,000",
-      tagline: "Our signature luxury gifting tier for unforgettable tasting evenings.",
+      value: 250,
+      label: "$250",
+      tagline: "Our signature luxury gifting tier for unforgettable celebrations.",
     },
   ] as GiftVoucherAmountOption[],
   howItWorks: [
@@ -698,19 +879,19 @@ export const GIFT_VOUCHER_CONFIG = {
       step: "01",
       title: "Select Value & Finish",
       description:
-        "Choose a sample denomination (₹500 – ₹5,000) or enter a custom amount, then pick your preferred Ivory & Gold or Obsidian & Gold card presentation.",
+        "Choose a denomination ($50, $100, $200, $250) or enter a custom USD amount, then pick your Ivory & Gold or Obsidian & Gold card design.",
     },
     {
       step: "02",
       title: "Personalize Your Keepsake",
       description:
-        "Add the recipient's name, your name, recipient email, and a heartfelt message. Watch your digital voucher preview update instantaneously.",
+        "Add the recipient's name, your name, recipient email, and a heartfelt message. Watch your live digital voucher preview update instantaneously.",
     },
     {
       step: "03",
-      title: "Enquire via WhatsApp",
+      title: "Enquire With Our Team",
       description:
-        "Send the pre-formatted enquiry directly to our restaurant concierge on WhatsApp. Our team confirms availability, payment instructions, and delivery personally.",
+        "Copy your formatted enquiry summary and call our restaurant directly on +61 8766 62810 or email our concierge to confirm payment and delivery.",
     },
   ],
   whyPerfectGifts: [
@@ -722,50 +903,50 @@ export const GIFT_VOUCHER_CONFIG = {
     },
     {
       number: "02",
-      title: "Pure Vegetarian & Inclusive",
+      title: "Veg & Non-Veg Dining",
       description:
-        "Crafted in a 100% vegetarian kitchen with Jain, vegan, and gluten-free care — welcoming every guest gracefully.",
+        "Welcome every palate gracefully — from slow-braised lamb and seafood to elevated vegetarian, Jain, and vegan plates.",
     },
     {
       number: "03",
       title: "Refined Presentation",
       description:
-        "Personalize with the recipient's name and a bespoke note, coordinated by our concierge for digital or in-person gifting.",
+        "Personalize with the recipient's name and a bespoke note, arranged personally by our concierge team.",
     },
     {
       number: "04",
       title: "Effortless Occasions",
       description:
-        "Thoughtfully suited for weddings, anniversaries, Diwali & festive gifting, birthdays, and executive appreciation.",
+        "Thoughtfully suited for weddings, anniversaries, festive gifting, birthdays, and executive appreciation.",
     },
   ],
   faqs: [
     {
-      question: "Does clicking 'Enquire on WhatsApp' purchase or issue a voucher immediately?",
+      question: "Does submitting an enquiry purchase or issue a voucher immediately?",
       answer:
-        "No. Submitting an enquiry only opens a pre-formatted WhatsApp message to our concierge desk. No online payment is collected here, and no voucher is issued until confirmed by our restaurant team.",
+        "No. No online payment is collected on this website, and no voucher is issued until our restaurant team confirms payment and details directly with you by phone or email.",
     },
     {
-      question: "Are the listed voucher amounts fixed?",
+      question: "Are the listed USD voucher amounts fixed?",
       answer:
-        "The ₹500, ₹1,000, ₹2,000, and ₹5,000 tiers shown on this page are configurable sample amounts. You can also enter a custom amount within the enquiry form, and our team will confirm available denominations.",
+        "The $50, $100, $200, and $250 tiers shown are configurable sample denominations. You can also select Custom Amount and share your preferred value with our concierge.",
     },
     {
-      question: "How are confirmed vouchers delivered?",
+      question: "How can I enquire about a voucher?",
       answer:
-        "Once payment and details are confirmed directly with our team, delivery options (digital e-voucher via email/WhatsApp or physical keepsake envelope at the restaurant) will be arranged by the concierge.",
+        "Call us directly on +61 8766 62810 (voice calling only) or copy your personalized enquiry message and send it via email to concierge@vayoradining.com.",
     },
     {
-      question: "Can the recipient use the voucher for dietary-specific tasting menus?",
+      question: "Can the recipient enjoy both vegetarian and non-vegetarian dishes?",
       answer:
-        "Yes — subject to confirmation of final redemption terms at issuance. Our kitchen welcomes Jain, vegan, and gluten-free adaptations with advance notice when reserving a table.",
+        "Yes — subject to confirmation of final redemption terms at issuance. Vouchers apply across our contemporary Indian vegetarian and non-vegetarian offerings.",
     },
   ],
   terms: [
-    "Sample denominations (₹500, ₹1,000, ₹2,000, ₹5,000, or Custom) are illustrative and subject to final confirmation by VAYORA DINING.",
-    "Submitting a WhatsApp enquiry does not constitute a completed purchase, reservation, or issued gift voucher.",
+    "Sample denominations ($50, $100, $200, $250, or Custom Amount in USD) are illustrative and subject to final confirmation by VAYORA DINING.",
+    "Sending an enquiry by phone or email does not constitute a completed purchase, reservation, or issued gift voucher.",
     "Official voucher codes, validity periods, blackout dates (if any), and exact redemption policies are shared directly upon confirmation by our concierge team.",
     "Vouchers are intended for dine-in experiences at VAYORA DINING unless explicitly confirmed otherwise in writing at the time of issuance.",
-    "For lost voucher assistance or balance queries after issuance, please contact our concierge desk with your original recipient details.",
+    "For lost voucher assistance or balance queries after issuance, please call our concierge desk on +61 8766 62810.",
   ],
 };

@@ -6,7 +6,7 @@ import { MenuCatalog } from "@/components/MenuCatalog";
 export const metadata: Metadata = {
   title: "Our Menu",
   description:
-    "Explore the complete categorized vegetarian Indian fine-dining menu at VAYORA DINING, with verified INR prices, ingredients, allergens, and Jain/vegan options.",
+    "Explore VAYORA DINING's categorized Vegetarian and Non-Vegetarian Contemporary Indian Fine Dining menu priced in USD.",
 };
 
 export default function MenuPage() {
@@ -15,9 +15,9 @@ export default function MenuPage() {
       <PageHero
         breadcrumb="Our Menu"
         eyebrow="À La Carte Collection"
-        title="Seasonal Flavours,"
-        accentWord="Thoughtfully Composed"
-        description="Browse our 100% vegetarian courses below. Filter by dietary preference or click any dish to inspect verified ingredients, allergens, and zero-proof pairings."
+        title="Vegetarian &amp; Non-Vegetarian"
+        accentWord="Classics"
+        description="Browse our dedicated Vegetarian and Non-Vegetarian categories with standard food indicators, descriptions, allergens, and USD pricing."
       />
       <Suspense
         fallback={

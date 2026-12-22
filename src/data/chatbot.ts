@@ -3,15 +3,16 @@
  * VAYORA DINING — Static Rule-Based Chatbot Configuration
  * ============================================================================
  * 100% frontend-only. No AI API, no backend, no database, no API keys.
- * All factual details (menu items, prices, hours, address, phone, WhatsApp,
- * services, FAQs) are read directly from `src/data/restaurant.ts` so nothing
- * is invented or out of sync.
+ * All factual details (USD prices, Veg & Non-Veg menu categories, voice-only
+ * phone +61 8766 62810, PB-Perth address, USD gift vouchers, services, FAQs)
+ * are read strictly from `src/data/restaurant.ts`.
  */
 
 import {
   CATERING_PACKAGES,
   EXPERIENCES_AND_OFFERS,
   FAQS,
+  MENU_CATEGORIES,
   MENU_ITEMS,
   PRIVATE_SPACES,
   RESTAURANT,
@@ -19,6 +20,8 @@ import {
 
 export type ChatbotTopicId =
   | "menu"
+  | "veg-menu"
+  | "nonveg-menu"
   | "signature-dishes"
   | "info"
   | "hours"
@@ -57,27 +60,23 @@ export const WELCOME_MESSAGE =
   "Welcome to VAYORA DINING! ✨ I'm your virtual dining assistant. How may I help you today?";
 
 export const FALLBACK_MESSAGE =
-  "I'm sorry, I couldn't understand that. Please choose one of the options below or contact our restaurant team for assistance.";
+  "I'm sorry, I couldn't understand that. Please choose one of the options below or call our restaurant team on +61 8766 62810 for assistance.";
 
 export const QUICK_REPLY_OPTIONS: QuickReplyOption[] = [
-  { id: "menu", label: "View Our Menu" },
+  { id: "veg-menu", label: "Vegetarian Menu" },
+  { id: "nonveg-menu", label: "Non-Vegetarian Menu" },
   { id: "signature-dishes", label: "Signature Dishes" },
-  { id: "info", label: "Restaurant Information" },
+  { id: "gift-vouchers", label: "Gift Vouchers (USD)" },
   { id: "hours", label: "Opening Hours" },
   { id: "reservations", label: "Table Reservations" },
   { id: "location", label: "Restaurant Location" },
   { id: "contact", label: "Contact Information" },
   { id: "services", label: "Services" },
-  { id: "gift-vouchers", label: "Gift Vouchers" },
   { id: "faq", label: "Frequently Asked Questions" },
 ];
 
 const formatPrice = (amount: number) =>
   `${RESTAURANT.currency.symbol}${amount.toLocaleString(RESTAURANT.currency.locale)}`;
-
-const whatsappUrl = `https://wa.me/${RESTAURANT.contact.whatsappNumber}?text=${encodeURIComponent(
-  `Hello ${RESTAURANT.brandName}, I would like assistance from your restaurant team.`
-)}`;
 
 export function getPredefinedResponse(topic: ChatbotTopicId): ChatbotResponseData {
   switch (topic) {
@@ -85,26 +84,74 @@ export function getPredefinedResponse(topic: ChatbotTopicId): ChatbotResponseDat
       return {
         topic: "menu",
         lines: [
-          "Our kitchen serves a 100% vegetarian contemporary Indian menu across five curated sections: Small Plates, Royal Mains, Grains & Breads, Artisan Desserts, and Zero-Proof Elixirs.",
-          `${RESTAURANT.policies.dietaryNote}`,
-          "Visit our Our Menu page to explore full dish photography, descriptions, INR prices, ingredients, and allergen details.",
+          "VAYORA DINING proudly serves both Vegetarian and Non-Vegetarian Contemporary Indian Fine Dining, priced in USD ($).",
+          "• Vegetarian: Starters, Main Course, Indian Breads, Rice & Biryani, Desserts, Beverages.",
+          "• Non-Vegetarian: Non-Vegetarian Starters, Chicken Specialties, Mutton Specialties, Seafood, Non-Vegetarian Main Course, Biryani.",
+          "Please visit our Our Menu page to explore full categories, indicators, descriptions, and USD prices.",
         ],
         links: [
-          { label: "View Our Menu", href: "/menu" },
-          { label: "See Signature Dishes", href: "/signature-dishes" },
+          { label: "Vegetarian Menu", href: "/menu?type=veg" },
+          { label: "Non-Vegetarian Menu", href: "/menu?type=non-veg" },
         ],
       };
+
+    case "veg-menu": {
+      const vegCats = MENU_CATEGORIES.filter((c) => c.foodType === "veg")
+        .map((c) => c.label)
+        .join(", ");
+      const vegSamples = MENU_ITEMS.filter((m) => m.foodType === "veg")
+        .slice(0, 4)
+        .map((d) => `• ${d.name} — ${formatPrice(d.priceUSD)}`);
+      return {
+        topic: "veg-menu",
+        lines: [
+          `Our Vegetarian Menu features: ${vegCats}.`,
+          "Selected sample vegetarian dishes:",
+          ...vegSamples,
+          "Jain, vegan, and gluten-free adaptations are available with advance notice.",
+        ],
+        links: [
+          { label: "Browse Vegetarian Menu", href: "/menu?type=veg" },
+          { label: "Table Reservations", href: "/reservations" },
+        ],
+      };
+    }
+
+    case "nonveg-menu": {
+      const nonVegCats = MENU_CATEGORIES.filter((c) => c.foodType === "non-veg")
+        .map((c) => c.label)
+        .join(", ");
+      const nonVegSamples = MENU_ITEMS.filter((m) => m.foodType === "non-veg")
+        .slice(0, 4)
+        .map((d) => `• ${d.name} — ${formatPrice(d.priceUSD)}`);
+      return {
+        topic: "nonveg-menu",
+        lines: [
+          `Our Non-Vegetarian Menu features: ${nonVegCats}.`,
+          "Selected sample non-vegetarian dishes:",
+          ...nonVegSamples,
+          "Confirm final selections and allergens with your steward upon arrival.",
+        ],
+        links: [
+          { label: "Browse Non-Veg Menu", href: "/menu?type=non-veg" },
+          { label: "Signature Dishes", href: "/signature-dishes" },
+        ],
+      };
+    }
 
     case "signature-dishes": {
       const topDishes = MENU_ITEMS.filter((item) => item.featured)
         .slice(0, 5)
-        .map((d) => `• ${d.name} — ${formatPrice(d.priceINR)} (${d.spiceLevel})`);
+        .map(
+          (d) =>
+            `• ${d.name} (${d.foodType === "veg" ? "Veg" : "Non-Veg"}) — ${formatPrice(d.priceUSD)}`
+        );
       return {
         topic: "signature-dishes",
         lines: [
-          "Here are our featured signature dishes from the verified menu:",
+          "Here are featured Vegetarian & Non-Vegetarian highlights (sample USD pricing):",
           ...topDishes,
-          "Prices exclude applicable government taxes. Please confirm severe allergies with your steward upon arrival.",
+          "Please confirm severe allergies directly with our team upon arrival.",
         ],
         links: [
           { label: "Explore Signature Dishes", href: "/signature-dishes" },
@@ -119,7 +166,7 @@ export function getPredefinedResponse(topic: ChatbotTopicId): ChatbotResponseDat
         lines: [
           `${RESTAURANT.brandName} — ${RESTAURANT.tagline}.`,
           RESTAURANT.heroSubheadline,
-          `Kitchen focus: ${RESTAURANT.policies.dietaryNote}`,
+          RESTAURANT.policies.dietaryNote,
           `Dress code: ${RESTAURANT.policies.dressCode}`,
         ],
         links: [
@@ -136,11 +183,11 @@ export function getPredefinedResponse(topic: ChatbotTopicId): ChatbotResponseDat
           ...RESTAURANT.hours.map(
             (h) => `• ${h.days}: Lunch ${h.lunch} | Dinner ${h.dinner}`
           ),
-          "Note: Hours listed are from our current website configuration. Please verify special holiday timings with our concierge.",
+          "Please verify special holiday timings by calling our team.",
         ],
         links: [
+          { label: "Call Now", href: RESTAURANT.contact.phoneHref, external: true },
           { label: "Table Reservations", href: "/reservations" },
-          { label: "Contact Us", href: "/contact" },
         ],
       };
 
@@ -148,13 +195,13 @@ export function getPredefinedResponse(topic: ChatbotTopicId): ChatbotResponseDat
       return {
         topic: "reservations",
         lines: [
-          "We would be delighted to host you at VAYORA DINING. Please submit your preferred date, time, party size, and dietary notes on our Reservations page.",
+          "We would be delighted to host you at VAYORA DINING. Submit your preferred date, time, party size, and dietary notes on our Reservations page.",
           RESTAURANT.policies.reservationNote,
-          "Please note: I cannot check live table availability or confirm bookings here. Final confirmation is always issued directly by our concierge team.",
+          "Please note: I cannot check live table availability or confirm bookings here. Call +61 8766 62810 for voice assistance.",
         ],
         links: [
           { label: "Go to Reservations", href: "/reservations" },
-          { label: "Message on WhatsApp", href: whatsappUrl, external: true },
+          { label: "Call Now", href: RESTAURANT.contact.phoneHref, external: true },
         ],
       };
 
@@ -176,13 +223,13 @@ export function getPredefinedResponse(topic: ChatbotTopicId): ChatbotResponseDat
       return {
         topic: "contact",
         lines: [
-          "You can reach our hospitality team directly:",
-          `• Phone: ${RESTAURANT.contact.phoneDisplay}`,
+          "You can reach our hospitality team directly (voice calling only on phone):",
+          `• Phone (Call Only): ${RESTAURANT.contact.phoneDisplay}`,
           `• Email: ${RESTAURANT.contact.email}`,
           `• Events & Catering: ${RESTAURANT.contact.eventsEmail}`,
         ],
         links: [
-          { label: "Chat on WhatsApp", href: whatsappUrl, external: true },
+          { label: "Call Now", href: RESTAURANT.contact.phoneHref, external: true },
           { label: "Contact Us Page", href: "/contact" },
         ],
       };
@@ -207,13 +254,13 @@ export function getPredefinedResponse(topic: ChatbotTopicId): ChatbotResponseDat
       return {
         topic: "gift-vouchers",
         lines: [
-          "Share the VAYORA DINING experience with a personalized Gift Voucher preview (sample amounts ₹500, ₹1,000, ₹2,000, ₹5,000, or custom value).",
-          "Choose Ivory Gold or Obsidian Gold styling, personalize your message, and enquire directly with our team on WhatsApp.",
-          "Please note: Enquiries do not purchase or issue a voucher until confirmed by our concierge desk.",
+          "Share VAYORA DINING with a personalized Gift Voucher preview in USD: $50, $100, $200, $250, or Custom Amount.",
+          "Personalize the recipient name, sender name, and personal message, then enquire by calling +61 8766 62810 or emailing our concierge.",
+          "Please note: No online payment is taken here and enquiries do not issue a voucher until confirmed by our team.",
         ],
         links: [
           { label: "Open Gift Vouchers Page", href: "/gift-vouchers" },
-          { label: "Enquire on WhatsApp", href: whatsappUrl, external: true },
+          { label: "Call Now", href: RESTAURANT.contact.phoneHref, external: true },
         ],
       };
 
@@ -221,12 +268,12 @@ export function getPredefinedResponse(topic: ChatbotTopicId): ChatbotResponseDat
       return {
         topic: "faq",
         lines: [
-          "Here are answers to our most frequently asked questions:",
+          "Here are answers to common questions:",
           ...FAQS.slice(0, 4).map((f) => `• ${f.question}\n  ${f.answer}`),
         ],
         links: [
           { label: "View All FAQs", href: "/contact" },
-          { label: "Reservations", href: "/reservations" },
+          { label: "Call Now", href: RESTAURANT.contact.phoneHref, external: true },
         ],
       };
 
@@ -235,11 +282,11 @@ export function getPredefinedResponse(topic: ChatbotTopicId): ChatbotResponseDat
         topic: "dietary",
         lines: [
           RESTAURANT.policies.dietaryNote,
-          "Common allergens (dairy, tree nuts, peanuts, gluten, sesame) are listed on every dish on our Menu page. Please notify your steward of any severe allergies upon arrival.",
+          "Every dish on our Menu page displays standard Vegetarian or Non-Vegetarian indicators along with declared allergens.",
         ],
         links: [
-          { label: "Filter Menu by Diet", href: "/menu" },
-          { label: "Reserve with Dietary Notes", href: "/reservations" },
+          { label: "Vegetarian Menu", href: "/menu?type=veg" },
+          { label: "Non-Vegetarian Menu", href: "/menu?type=non-veg" },
         ],
       };
 
@@ -247,7 +294,7 @@ export function getPredefinedResponse(topic: ChatbotTopicId): ChatbotResponseDat
       return {
         topic: "greeting",
         lines: [
-          "Hello and welcome to VAYORA DINING! How may I assist you today? Please select one of the options below or type a question.",
+          "Hello and welcome to VAYORA DINING! How may I assist you today? Choose an option below or type a question.",
         ],
         showQuickReplies: true,
       };
@@ -256,7 +303,7 @@ export function getPredefinedResponse(topic: ChatbotTopicId): ChatbotResponseDat
       return {
         topic: "thanks",
         lines: [
-          "You're most welcome! It is our pleasure to assist you. We look forward to welcoming you to VAYORA DINING soon.",
+          "You're most welcome! We look forward to welcoming you to VAYORA DINING soon.",
         ],
         links: [{ label: "Reserve a Table", href: "/reservations" }],
       };
@@ -267,8 +314,8 @@ export function getPredefinedResponse(topic: ChatbotTopicId): ChatbotResponseDat
         topic: "fallback",
         lines: [FALLBACK_MESSAGE],
         links: [
+          { label: "Call Now", href: RESTAURANT.contact.phoneHref, external: true },
           { label: "Contact Our Team", href: "/contact" },
-          { label: "WhatsApp Concierge", href: whatsappUrl, external: true },
         ],
         showQuickReplies: true,
       };
@@ -282,6 +329,45 @@ interface KeywordRule {
 
 const KEYWORD_RULES: KeywordRule[] = [
   {
+    topic: "nonveg-menu",
+    keywords: [
+      "non veg",
+      "non-veg",
+      "non vegetarian",
+      "non-vegetarian",
+      "chicken",
+      "mutton",
+      "lamb",
+      "seafood",
+      "prawn",
+      "prawns",
+      "fish",
+      "meat",
+      "rogan josh",
+      "butter chicken",
+    ],
+  },
+  {
+    topic: "veg-menu",
+    keywords: [
+      "vegetarian",
+      "veg menu",
+      "veg",
+      "paneer",
+      "dal",
+      "jain",
+      "vegan",
+      "plant",
+      "bread",
+      "kulcha",
+      "rasmalai",
+    ],
+  },
+  {
+    topic: "gift-vouchers",
+    keywords: ["gift", "voucher", "vouchers", "gift card", "present", "coupon", "gifting", "usd", "dollar"],
+  },
+  {
     topic: "reservations",
     keywords: [
       "reservation",
@@ -293,178 +379,61 @@ const KEYWORD_RULES: KeywordRule[] = [
       "book",
       "availability",
       "available",
-      "slot",
-      "seat",
       "seating",
     ],
   },
   {
     topic: "signature-dishes",
-    keywords: [
-      "signature",
-      "special",
-      "chef",
-      "recommend",
-      "best dish",
-      "popular",
-      "famous",
-      "must try",
-      "rasmalai",
-      "galouti",
-      "gucchi",
-      "pulao",
-      "paneer",
-      "truffle",
-      "elixir",
-    ],
+    keywords: ["signature", "special", "chef", "recommend", "best dish", "popular", "must try"],
   },
   {
     topic: "dietary",
-    keywords: [
-      "jain",
-      "vegan",
-      "gluten",
-      "allergen",
-      "allergy",
-      "nut",
-      "dairy",
-      "vegetarian",
-      "veg",
-      "diet",
-      "dietary",
-      "onion",
-      "garlic",
-    ],
+    keywords: ["gluten", "allergen", "allergy", "diet", "dietary", "shellfish", "dairy"],
   },
   {
     topic: "menu",
-    keywords: [
-      "menu",
-      "food",
-      "dish",
-      "dishes",
-      "price",
-      "prices",
-      "cost",
-      "rate",
-      "starter",
-      "main",
-      "dessert",
-      "drink",
-      "eat",
-      "cuisine",
-      "tasting",
-    ],
+    keywords: ["menu", "food", "dish", "dishes", "price", "prices", "cost", "biryani", "starter", "dessert", "drink"],
   },
   {
     topic: "hours",
-    keywords: [
-      "hour",
-      "hours",
-      "timing",
-      "timings",
-      "time",
-      "open",
-      "opening",
-      "close",
-      "closing",
-      "lunch",
-      "dinner",
-      "monday",
-      "weekend",
-      "today",
-      "when",
-    ],
+    keywords: ["hour", "hours", "timing", "timings", "time", "open", "opening", "close", "closing", "lunch", "dinner", "monday"],
   },
   {
     topic: "location",
-    keywords: [
-      "location",
-      "address",
-      "where",
-      "map",
-      "maps",
-      "direction",
-      "directions",
-      "find",
-      "city",
-      "area",
-      "reach",
-      "parking",
-      "valet",
-    ],
+    keywords: ["location", "address", "where", "map", "maps", "direction", "directions", "perth", "beaufort", "australia", "parking"],
   },
   {
     topic: "contact",
-    keywords: [
-      "contact",
-      "phone",
-      "number",
-      "call",
-      "email",
-      "mail",
-      "whatsapp",
-      "talk",
-      "speak",
-      "support",
-      "concierge",
-      "reach you",
-    ],
-  },
-  {
-    topic: "gift-vouchers",
-    keywords: ["gift", "voucher", "vouchers", "gift card", "present", "coupon", "gifting"],
+    keywords: ["contact", "phone", "number", "call", "email", "mail", "talk", "speak", "concierge", "support"],
   },
   {
     topic: "services",
-    keywords: [
-      "service",
-      "services",
-      "catering",
-      "private dining",
-      "private",
-      "salon",
-      "event",
-      "events",
-      "wedding",
-      "birthday",
-      "anniversary",
-      "party",
-      "corporate",
-      "celebration",
-      "package",
-      "offer",
-    ],
+    keywords: ["service", "services", "catering", "private dining", "salon", "event", "events", "wedding", "birthday", "anniversary", "party"],
   },
   {
     topic: "faq",
-    keywords: ["faq", "faqs", "question", "questions", "dress code", "policy", "cancel", "cancellation"],
+    keywords: ["faq", "faqs", "question", "questions", "dress code", "policy", "cancel"],
   },
   {
     topic: "info",
-    keywords: ["about", "story", "history", "philosophy", "mission", "vayora", "information", "info", "who are you"],
+    keywords: ["about", "story", "philosophy", "mission", "vayora", "information", "info"],
   },
   {
     topic: "thanks",
-    keywords: ["thank", "thanks", "thank you", "appreciate", "great", "awesome", "bye", "goodbye"],
+    keywords: ["thank", "thanks", "thank you", "appreciate", "great", "bye", "goodbye"],
   },
   {
     topic: "greeting",
-    keywords: ["hello", "hi", "hey", "namaste", "good morning", "good evening", "good afternoon", "help"],
+    keywords: ["hello", "hi", "hey", "namaste", "good morning", "good evening", "help"],
   },
 ];
 
-/**
- * Matches free-text user messages against predefined keyword rules.
- * Runs 100% locally in the browser.
- */
 export function matchUserMessage(input: string): ChatbotResponseData {
-  const normalized = input.toLowerCase().replace(/[^\w\s]/g, " ").replace(/\s+/g, " ").trim();
+  const normalized = input.toLowerCase().replace(/[^\w\s-]/g, " ").replace(/\s+/g, " ").trim();
   if (!normalized) return getPredefinedResponse("fallback");
 
   for (const rule of KEYWORD_RULES) {
     for (const kw of rule.keywords) {
-      // Match whole word or multi-word phrase cleanly
       const escaped = kw.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
       const regex = new RegExp(`\\b${escaped}\\b`, "i");
       if (regex.test(normalized)) {
