@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, CalendarDays, Leaf, Quote, Sparkles, Star, UtensilsCrossed } from "lucide-react";
-import { MENU_ITEMS, RESTAURANT, TESTIMONIALS, WHY_CHOOSE_VAYORA } from "@/data/restaurant";
+import { ArrowRight, CalendarDays, Gift, Leaf, Quote, Sparkles, Star, UtensilsCrossed } from "lucide-react";
+import { GIFT_VOUCHER_CONFIG, MENU_ITEMS, RESTAURANT, TESTIMONIALS, WHY_CHOOSE_VAYORA } from "@/data/restaurant";
 import { VayoraLogo } from "@/components/VayoraLogo";
 import { LuxuryReveal, SectionHeading } from "@/components/MotionPrimitives";
 
@@ -65,20 +65,27 @@ export default function HomePage() {
               {RESTAURANT.heroSubheadline}
             </p>
 
-            <div className="mt-9 flex w-full flex-col gap-3.5 sm:w-auto sm:flex-row">
+            <div className="mt-9 flex w-full flex-col gap-3.5 sm:w-auto sm:flex-row sm:flex-wrap">
               <Link
                 href="/reservations"
-                className="inline-flex min-h-[52px] items-center justify-center gap-2.5 rounded-sm bg-[#c9a45c] px-8 text-xs font-semibold tracking-[0.22em] text-[#14110e] uppercase shadow-[0_12px_30px_rgba(201,164,92,0.28)] transition-all hover:bg-[#e7cc90]"
+                className="inline-flex min-h-[52px] items-center justify-center gap-2.5 rounded-sm bg-[#c9a45c] px-7 text-xs font-semibold tracking-[0.2em] text-[#14110e] uppercase shadow-[0_12px_30px_rgba(201,164,92,0.28)] transition-all hover:bg-[#e7cc90]"
               >
                 <CalendarDays className="h-4 w-4" aria-hidden="true" />
                 Reserve a Table
               </Link>
               <Link
                 href="/menu"
-                className="inline-flex min-h-[52px] items-center justify-center gap-2.5 rounded-sm border border-[#d4b572]/55 bg-white/[0.04] px-8 text-xs font-semibold tracking-[0.22em] text-[#f5efe4] uppercase transition-all hover:border-[#ebd298] hover:bg-white/[0.09]"
+                className="inline-flex min-h-[52px] items-center justify-center gap-2.5 rounded-sm border border-[#d4b572]/55 bg-white/[0.04] px-7 text-xs font-semibold tracking-[0.2em] text-[#f5efe4] uppercase transition-all hover:border-[#ebd298] hover:bg-white/[0.09]"
               >
                 <UtensilsCrossed className="h-4 w-4 text-[#dfc282]" aria-hidden="true" />
                 Explore Our Menu
+              </Link>
+              <Link
+                href="/gift-vouchers"
+                className="inline-flex min-h-[52px] items-center justify-center gap-2.5 rounded-sm border border-[#d4b572]/40 bg-[#c9a45c]/12 px-6 text-xs font-semibold tracking-[0.2em] text-[#ebd298] uppercase transition-all hover:border-[#ebd298] hover:bg-[#c9a45c] hover:text-[#14110e]"
+              >
+                <Gift className="h-4 w-4" aria-hidden="true" />
+                Gift Vouchers
               </Link>
             </div>
 
@@ -295,7 +302,129 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 5. DARK BAND — Dramatic Espresso Reservation Call-to-Action */}
+      {/* 5. SOFT BEIGE & GOLD BAND — Premium Gift Vouchers Highlight */}
+      <section className="relative overflow-hidden border-t border-[#e0d3c0] bg-gradient-to-br from-[#f4ede2] via-[#efe5d5] to-[#f8f2e8] py-20 sm:py-26">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-24 -left-24 h-80 w-80 rounded-full bg-[#d4b572]/22 blur-[100px]"
+        />
+        <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-6 lg:grid-cols-12 lg:gap-14 lg:px-8">
+          <div className="lg:col-span-6">
+            <LuxuryReveal>
+              <div className="mb-4 flex items-center gap-3">
+                <span className="gold-rule-left w-10" aria-hidden="true" />
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.28em] text-[#9a742e] uppercase">
+                  <Gift className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>The Art of Gifting</span>
+                </span>
+              </div>
+              <h2 className="font-display text-4xl leading-[1.08] font-medium text-[#231d17] sm:text-5xl">
+                Premium{" "}
+                <span className="text-gold-luxury italic">Gift Vouchers</span>
+              </h2>
+              <p className="mt-5 max-w-xl text-[15.5px] leading-[1.82] text-[#5e564c]">
+                Share an unhurried evening of candlelight, aroma, and warm vegetarian hospitality.
+                Personalize your digital keepsake preview and enquire directly with our concierge via WhatsApp.
+              </p>
+
+              {/* Sample Denomination Pills */}
+              <div className="mt-7 flex flex-wrap gap-2.5">
+                {GIFT_VOUCHER_CONFIG.amounts.map((opt) => (
+                  <Link
+                    key={opt.value}
+                    href="/gift-vouchers"
+                    className={`rounded-sm border px-4 py-2 font-display text-lg font-semibold transition-colors ${
+                      opt.featured
+                        ? "border-[#b68d40] bg-[#b68d40] text-[#fffdf9] hover:bg-[#9a742e]"
+                        : "border-[#d4b572]/70 bg-[#fffdf9] text-[#231d17] hover:border-[#b68d40] hover:text-[#8f6b28]"
+                    }`}
+                  >
+                    {opt.label}
+                  </Link>
+                ))}
+                <Link
+                  href="/gift-vouchers"
+                  className="rounded-sm border border-[#c8b89b] bg-transparent px-4 py-2 font-display text-lg font-medium text-[#5e564c] transition-colors hover:border-[#b68d40] hover:text-[#231d17]"
+                >
+                  Custom
+                </Link>
+              </div>
+              <p className="mt-3 text-[11px] text-[#7c7368]">
+                Sample configurable values · Enquiry via WhatsApp (no online payment)
+              </p>
+
+              <div className="mt-8">
+                <Link
+                  href="/gift-vouchers"
+                  className="group inline-flex min-h-[50px] items-center justify-center gap-2.5 rounded-sm bg-[#161310] px-8 text-xs font-semibold tracking-[0.22em] text-[#ebd298] uppercase shadow-[0_14px_32px_rgba(22,19,16,0.2)] transition-all hover:bg-[#2a231c]"
+                >
+                  <Gift className="h-4 w-4 text-[#d4b572]" aria-hidden="true" />
+                  <span>Personalize a Gift Voucher</span>
+                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                </Link>
+              </div>
+            </LuxuryReveal>
+          </div>
+
+          {/* Interactive-style Dual-Tone Voucher Card Visual */}
+          <div className="lg:col-span-6">
+            <LuxuryReveal delay={0.12}>
+              <Link
+                href="/gift-vouchers"
+                aria-label="Personalize a VAYORA DINING Gift Voucher"
+                className="group relative block overflow-hidden rounded-md border border-[#d4b572]/60 bg-gradient-to-br from-[#211c16] via-[#15120e] to-[#0d0b09] p-7 text-[#f8f2e7] shadow-[0_28px_68px_rgba(35,29,23,0.24)] transition-transform duration-500 hover:-translate-y-1 sm:p-9"
+              >
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-3 rounded-sm border border-[#d4b572]/32 sm:inset-4"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -top-20 -right-20 h-56 w-56 rounded-full bg-[#c9a45c]/22 blur-[65px] transition-opacity duration-500 group-hover:opacity-100"
+                />
+
+                <div className="relative z-10 flex min-h-[250px] flex-col justify-between gap-6 sm:min-h-[280px]">
+                  <div className="flex items-start justify-between gap-4">
+                    <VayoraLogo variant="navbar" tone="dark" />
+                    <div className="text-right">
+                      <span className="inline-block rounded-sm border border-[#d4b572]/45 bg-white/[0.05] px-2.5 py-1 text-[9.5px] font-semibold tracking-[0.22em] text-[#ebd298] uppercase">
+                        Gift Voucher
+                      </span>
+                      <p className="mt-2 font-display text-4xl leading-none font-semibold text-[#e7cc90]">
+                        ₹2,000
+                      </p>
+                    </div>
+                  </div>
+
+                  <div>
+                    <p className="text-[10px] font-semibold tracking-[0.26em] text-[#b2a797] uppercase">
+                      Presented Exclusively To
+                    </p>
+                    <p className="mt-1 font-display text-3xl text-[#f8f2e7] italic sm:text-4xl">
+                      Someone Extraordinary
+                    </p>
+                    <p className="mt-2 text-xs leading-relaxed text-[#cbc1b1]">
+                      &ldquo;An invitation to pause, savor, and celebrate in warmth &amp; gold.&rdquo;
+                    </p>
+                  </div>
+
+                  <div className="flex items-center justify-between border-t border-[#d4b572]/25 pt-4">
+                    <span className="font-mono text-[10px] tracking-[0.18em] text-[#dfc282] uppercase">
+                      Ivory &amp; Obsidian Editions
+                    </span>
+                    <span className="inline-flex items-center gap-1 text-[10.5px] font-semibold tracking-[0.18em] text-[#ebd298] uppercase transition-transform group-hover:translate-x-1">
+                      Preview Now
+                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </span>
+                  </div>
+                </div>
+              </Link>
+            </LuxuryReveal>
+          </div>
+        </div>
+      </section>
+
+      {/* 6. DARK BAND — Dramatic Espresso Reservation Call-to-Action */}
       <section className="relative overflow-hidden border-t border-[#d4b572]/30 bg-gradient-to-br from-[#1b1611] via-[#15120e] to-[#110f0c] py-20 sm:py-24">
         <div
           aria-hidden="true"
