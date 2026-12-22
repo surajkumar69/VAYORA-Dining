@@ -130,8 +130,8 @@ export const RESTAURANT = {
     // Voice calling ONLY — never used for WhatsApp
     phoneDisplay: "+61 8766 62810",
     phoneHref: "tel:+61876662810",
-    email: "concierge@vayoradining.com",
-    eventsEmail: "events@vayoradining.com",
+    email: "info@vayoradining.com",
+    eventsEmail: "info@vayoradining.com",
     mapEmbedQuery: "42/276 Beaufort Street, Perth WA 6000, Australia",
     mapUrl:
       "https://www.google.com/maps/search/?api=1&query=42%2F276+Beaufort+Street,+Perth+WA+6000,+Australia",
@@ -934,7 +934,7 @@ export const GIFT_VOUCHER_CONFIG = {
     {
       question: "How can I enquire about a voucher?",
       answer:
-        "Call us directly on +61 8766 62810 (voice calling only) or copy your personalized enquiry message and send it via email to concierge@vayoradining.com.",
+        "Call us directly on +61 8766 62810 (voice calling only) or copy your personalized enquiry message and send it via email to info@vayoradining.com.",
     },
     {
       question: "Can the recipient enjoy both vegetarian and non-vegetarian dishes?",

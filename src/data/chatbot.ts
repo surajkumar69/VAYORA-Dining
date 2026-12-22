@@ -225,8 +225,7 @@ export function getPredefinedResponse(topic: ChatbotTopicId): ChatbotResponseDat
         lines: [
           "You can reach our hospitality team directly (voice calling only on phone):",
           `• Phone (Call Only): ${RESTAURANT.contact.phoneDisplay}`,
-          `• Email: ${RESTAURANT.contact.email}`,
-          `• Events & Catering: ${RESTAURANT.contact.eventsEmail}`,
+          `• Email (General & Events): ${RESTAURANT.contact.email}`,
         ],
         links: [
           { label: "Call Now", href: RESTAURANT.contact.phoneHref, external: true },
