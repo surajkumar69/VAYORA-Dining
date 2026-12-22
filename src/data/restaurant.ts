@@ -108,16 +108,17 @@ export const RESTAURANT = {
     locale: "en-IN",
   },
   contact: {
-    addressLine1: "Level 4, Aurelia Pavilion, Koregaon Park Annexe",
-    city: "Pune, Maharashtra 411036",
-    country: "India",
+    locationName: "PB-Perth",
+    addressLine1: "42/276 Beaufort Street",
+    city: "Perth WA 6000",
+    country: "Australia",
     phoneDisplay: "+91 20 6740 8890",
     phoneHref: "tel:+912067408890",
     whatsappNumber: "912067408890",
     email: "concierge@vayoradining.com",
     eventsEmail: "events@vayoradining.com",
-    mapEmbedQuery: "Koregaon Park Annexe, Pune, Maharashtra, India",
-    mapUrl: "https://maps.google.com/?q=Koregaon+Park+Annexe+Pune+Maharashtra+India",
+    mapEmbedQuery: "42/276 Beaufort Street, Perth WA 6000, Australia",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=42%2F276+Beaufort+Street,+Perth+WA+6000,+Australia",
   },
   hours: [
     { days: "Tuesday – Friday", lunch: "12:30 PM – 3:00 PM", dinner: "7:00 PM – 11:00 PM" },
@@ -649,7 +650,7 @@ export const FAQS: FAQItem[] = [
   {
     question: "What is the dress code and parking arrangement?",
     answer:
-      "Smart elegant or formal evening attire is warmly encouraged. Complimentary valet service is available at the Aurelia Pavilion entrance (confirm exact venue policy with client).",
+      "Smart elegant or formal evening attire is warmly encouraged. Street and nearby parking details for Beaufort Street, Perth can be confirmed with our team prior to arrival.",
   },
 ];
 

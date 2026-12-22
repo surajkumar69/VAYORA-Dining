@@ -112,6 +112,8 @@ export function Footer() {
             </h3>
             <div className="mt-5 space-y-3 text-sm text-[#b2a797]">
               <p>
+                <span className="font-medium text-[#f5efe4]">{RESTAURANT.contact.locationName}</span>
+                <br />
                 {RESTAURANT.contact.addressLine1}
                 <br />
                 {RESTAURANT.contact.city}, {RESTAURANT.contact.country}

@@ -74,6 +74,8 @@ export function ContactClient() {
                       Address
                     </h2>
                     <p className="mt-2 text-sm leading-relaxed text-[#f8f2e7]">
+                      <span className="font-semibold text-[#ebd298]">{RESTAURANT.contact.locationName}</span>
+                      <br />
                       {RESTAURANT.contact.addressLine1}
                       <br />
                       {RESTAURANT.contact.city}, {RESTAURANT.contact.country}

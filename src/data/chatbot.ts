@@ -162,7 +162,7 @@ export function getPredefinedResponse(topic: ChatbotTopicId): ChatbotResponseDat
       return {
         topic: "location",
         lines: [
-          `Find ${RESTAURANT.brandName} at:`,
+          `Find ${RESTAURANT.brandName} (${RESTAURANT.contact.locationName}) at:`,
           `${RESTAURANT.contact.addressLine1}`,
           `${RESTAURANT.contact.city}, ${RESTAURANT.contact.country}`,
         ],
