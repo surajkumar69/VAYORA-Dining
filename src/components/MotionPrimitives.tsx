@@ -107,23 +107,23 @@ export function PageHero({
   breadcrumb,
 }: PageHeroProps) {
   return (
-    <section className="relative overflow-hidden border-b border-[#e4d9c9] bg-gradient-to-b from-[#f3ece1] via-[#f8f3eb] to-[#faf6ef] py-16 sm:py-24">
+    <section className="relative overflow-hidden border-b border-[#d4b572]/30 bg-gradient-to-b from-[#14110e] via-[#1a1612] to-[#12100e] py-16 sm:py-24">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-24 left-1/2 h-[380px] w-[720px] -translate-x-1/2 rounded-full bg-[#d4b572]/14 blur-[110px]"
+        className="pointer-events-none absolute -top-24 left-1/2 h-[380px] w-[720px] -translate-x-1/2 rounded-full bg-[#c9a45c]/14 blur-[120px]"
       />
       <div className="relative mx-auto max-w-4xl px-6 text-center lg:px-8">
-        <nav aria-label="Breadcrumb" className="mb-5 text-[11px] tracking-[0.22em] text-[#7c7368] uppercase">
+        <nav aria-label="Breadcrumb" className="mb-5 text-[11px] tracking-[0.22em] text-[#a79c8d] uppercase">
           <span>Home</span>
-          <span className="mx-2 text-[#b68d40]" aria-hidden="true">
+          <span className="mx-2 text-[#d4b572]" aria-hidden="true">
             /
           </span>
-          <span className="font-medium text-[#9a742e]">{breadcrumb}</span>
+          <span className="font-medium text-[#ebd298]">{breadcrumb}</span>
         </nav>
 
         <div className="mb-4 flex items-center justify-center gap-3">
           <span className="gold-rule w-10" aria-hidden="true" />
-          <span className="text-[11px] font-semibold tracking-[0.3em] text-[#9a742e] uppercase">
+          <span className="text-[11px] font-semibold tracking-[0.3em] text-[#dfc282] uppercase">
             {eyebrow}
           </span>
           <span className="gold-rule w-10" aria-hidden="true" />
@@ -133,17 +133,17 @@ export function PageHero({
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.78, ease: LUXURY_EASE }}
-          className="font-display text-5xl leading-[1.06] font-medium text-[#231d17] sm:text-6xl lg:text-[4.25rem]"
+          className="font-display text-5xl leading-[1.06] font-medium text-[#f8f2e7] sm:text-6xl lg:text-[4.25rem]"
         >
           {title}{" "}
-          {accentWord && <span className="text-gold-luxury italic">{accentWord}</span>}
+          {accentWord && <span className="text-[#e7cc90] italic">{accentWord}</span>}
         </motion.h1>
 
         <motion.p
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.75, delay: 0.12, ease: LUXURY_EASE }}
-          className="mx-auto mt-6 max-w-2xl text-[15.5px] leading-[1.8] text-[#5e564c] sm:text-[17px]"
+          className="mx-auto mt-6 max-w-2xl text-[15.5px] leading-[1.8] text-[#cbc1b1] sm:text-[17px]"
         >
           {description}
         </motion.p>

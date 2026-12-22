@@ -204,18 +204,18 @@ export function VayoraAssistant({ open, onOpenChange }: VayoraAssistantProps) {
             transition={{ duration: 0.28, ease: LUXURY_EASE }}
             className="fixed inset-x-3 bottom-3 z-50 flex h-[min(600px,84svh)] flex-col overflow-hidden rounded-2xl border border-[#d4b572]/65 bg-[#fffdf9] shadow-[0_26px_72px_rgba(35,29,23,0.22)] sm:inset-x-auto sm:right-6 sm:bottom-6 sm:w-[395px]"
           >
-            {/* Header */}
-            <div className="flex items-center justify-between border-b border-[#e6dbc9] bg-gradient-to-r from-[#f6efe4] via-[#faf5ec] to-[#f1e7d7] px-5 py-4">
+            {/* Dual-Tone Header: Deep Espresso + Gold above Ivory chat canvas */}
+            <div className="flex items-center justify-between border-b border-[#d4b572]/35 bg-[#15120e] px-5 py-4">
               <div className="flex items-center gap-3">
-                <span className="flex h-10 w-10 items-center justify-center rounded-full border border-[#ebd7a8] bg-gradient-to-br from-[#d4b572] to-[#9a742e] text-[#fffdf9] shadow-sm">
+                <span className="flex h-10 w-10 items-center justify-center rounded-full border border-[#ebd7a8]/65 bg-gradient-to-br from-[#d4b572] to-[#9a742e] text-[#14110e] shadow-sm">
                   <MessageCircle className="h-5 w-5" aria-hidden="true" />
                 </span>
                 <div>
-                  <h2 className="font-display text-xl leading-none font-semibold tracking-[0.02em] text-[#231d17]">
+                  <h2 className="font-display text-xl leading-none font-semibold tracking-[0.02em] text-[#f8f2e7]">
                     {CHATBOT_NAME}
                   </h2>
-                  <p className="mt-1 flex items-center gap-1.5 text-[10px] font-medium tracking-[0.16em] text-[#8f6b28] uppercase">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#b68d40]" aria-hidden="true" />
+                  <p className="mt-1 flex items-center gap-1.5 text-[10px] font-medium tracking-[0.16em] text-[#dfc282] uppercase">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#d4b572]" aria-hidden="true" />
                     Virtual Dining Assistant
                   </p>
                 </div>
@@ -227,7 +227,7 @@ export function VayoraAssistant({ open, onOpenChange }: VayoraAssistantProps) {
                   onClick={handleClear}
                   aria-label="Clear chat"
                   title="Clear chat"
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-full text-[#5e564c] transition-colors hover:bg-[#e8dcc9] hover:text-[#231d17]"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-full text-[#cbc1b1] transition-colors hover:bg-white/10 hover:text-[#ebd298]"
                 >
                   <Trash2 className="h-4 w-4" aria-hidden="true" />
                 </button>
@@ -236,7 +236,7 @@ export function VayoraAssistant({ open, onOpenChange }: VayoraAssistantProps) {
                   onClick={handleRestart}
                   aria-label="Restart conversation"
                   title="Restart conversation"
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-full text-[#5e564c] transition-colors hover:bg-[#e8dcc9] hover:text-[#231d17]"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-full text-[#cbc1b1] transition-colors hover:bg-white/10 hover:text-[#ebd298]"
                 >
                   <RotateCcw className="h-4 w-4" aria-hidden="true" />
                 </button>
@@ -244,7 +244,7 @@ export function VayoraAssistant({ open, onOpenChange }: VayoraAssistantProps) {
                   type="button"
                   onClick={() => onOpenChange(false)}
                   aria-label={`Close ${CHATBOT_NAME}`}
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-full text-[#231d17] transition-colors hover:bg-[#e8dcc9]"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-full text-[#f8f2e7] transition-colors hover:bg-white/10"
                 >
                   <X className="h-4 w-4" aria-hidden="true" />
                 </button>

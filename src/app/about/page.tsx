@@ -70,25 +70,35 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Mission Pillars */}
-      <section className="border-t border-[#e4d9c9] bg-[#f4ede2] py-20 sm:py-26">
+      {/* Mission Pillars — Deep Espresso Band */}
+      <section className="border-y border-[#d4b572]/25 bg-[#161310] py-20 sm:py-26">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <SectionHeading
-            eyebrow="Our Mission"
-            title="Four Pillars of VAYORA"
-            description="Every ingredient sourced, every sauce reduced, and every table styled follows four enduring standards."
-          />
+          <div className="mx-auto max-w-2xl text-center">
+            <div className="mb-4 flex items-center justify-center gap-3">
+              <span className="gold-rule w-10" aria-hidden="true" />
+              <span className="text-[11px] font-semibold tracking-[0.28em] text-[#dfc282] uppercase">
+                Our Mission
+              </span>
+              <span className="gold-rule w-10" aria-hidden="true" />
+            </div>
+            <h2 className="font-display text-4xl font-medium text-[#f8f2e7] sm:text-5xl">
+              Four Pillars of VAYORA
+            </h2>
+            <p className="mt-4 text-[15.5px] leading-[1.78] text-[#bcb1a1]">
+              Every ingredient sourced, every sauce reduced, and every table styled follows four enduring standards.
+            </p>
+          </div>
 
           <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {STORY_PILLARS.map((pillar, idx) => (
               <LuxuryReveal
                 key={pillar.number}
                 delay={idx * 0.08}
-                className="rounded-sm border border-[#e0d3c0] bg-[#fffdf9] p-7 shadow-[0_8px_24px_rgba(35,29,23,0.04)]"
+                className="rounded-sm border border-[#d4b572]/28 bg-[#201b16] p-7 shadow-[0_14px_34px_rgba(0,0,0,0.3)]"
               >
-                <span className="font-display text-3xl text-[#b68d40]">{pillar.number}</span>
-                <h3 className="mt-4 font-display text-2xl text-[#231d17]">{pillar.title}</h3>
-                <p className="mt-3 text-sm leading-[1.78] text-[#5e564c]">{pillar.description}</p>
+                <span className="font-display text-3xl text-[#dfc282]">{pillar.number}</span>
+                <h3 className="mt-4 font-display text-2xl text-[#f8f2e7]">{pillar.title}</h3>
+                <p className="mt-3 text-sm leading-[1.78] text-[#bcb1a1]">{pillar.description}</p>
               </LuxuryReveal>
             ))}
           </div>

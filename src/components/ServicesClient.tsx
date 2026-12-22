@@ -127,17 +127,27 @@ export function ServicesClient() {
         </div>
       </section>
 
-      {/* Private Dining Salons */}
-      <section id="private-dining" className="border-t border-[#e4d9c9] bg-[#f4ede2] py-20 sm:py-26">
+      {/* Private Dining Salons — Deep Espresso Band */}
+      <section id="private-dining" className="border-y border-[#d4b572]/25 bg-[#161310] py-20 sm:py-26">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <SectionHeading
-            eyebrow="Private Hosting"
-            title="Private Dining Salons"
-            description="Dedicated rooms for intimate milestones, family gatherings, engagements, and executive dinners."
-          />
+          <div className="mx-auto max-w-2xl text-center">
+            <div className="mb-4 flex items-center justify-center gap-3">
+              <span className="gold-rule w-10" aria-hidden="true" />
+              <span className="text-[11px] font-semibold tracking-[0.28em] text-[#dfc282] uppercase">
+                Private Hosting
+              </span>
+              <span className="gold-rule w-10" aria-hidden="true" />
+            </div>
+            <h2 className="font-display text-4xl font-medium text-[#f8f2e7] sm:text-5xl">
+              Private Dining Salons
+            </h2>
+            <p className="mt-4 text-[15.5px] leading-[1.78] text-[#bcb1a1]">
+              Dedicated rooms for intimate milestones, family gatherings, engagements, and executive dinners.
+            </p>
+          </div>
 
           <div className="mt-14 grid gap-8 lg:grid-cols-12">
-            <div className="relative overflow-hidden rounded-sm border border-[#d8cbb7] bg-[#fffdf9] p-3 shadow-[0_18px_45px_rgba(35,29,23,0.08)] lg:col-span-5">
+            <div className="relative overflow-hidden rounded-sm border border-[#d4b572]/35 bg-[#211c17] p-3 shadow-[0_22px_54px_rgba(0,0,0,0.45)] lg:col-span-5">
               <div className="relative aspect-[4/3] h-full min-h-[300px] w-full overflow-hidden rounded-sm">
                 <Image
                   src="/images/gallery-catering.jpg"
@@ -154,23 +164,23 @@ export function ServicesClient() {
               {PRIVATE_SPACES.map((space) => (
                 <div
                   key={space.id}
-                  className="rounded-sm border border-[#e0d3c0] bg-[#fffdf9] p-7 shadow-[0_8px_28px_rgba(35,29,23,0.04)] sm:p-8"
+                  className="rounded-sm border border-[#d4b572]/28 bg-[#201b16] p-7 shadow-[0_12px_32px_rgba(0,0,0,0.3)] sm:p-8"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="text-[10.5px] font-semibold tracking-[0.22em] text-[#9a742e] uppercase">
+                    <span className="text-[10.5px] font-semibold tracking-[0.22em] text-[#dfc282] uppercase">
                       {space.setting}
                     </span>
-                    <span className="inline-flex items-center gap-1.5 rounded-sm border border-[#d4b572]/60 bg-[#faf6ef] px-3 py-1 text-[10.5px] font-medium tracking-[0.14em] text-[#7a5a1f] uppercase">
+                    <span className="inline-flex items-center gap-1.5 rounded-sm border border-[#d4b572]/45 bg-[#161310] px-3 py-1 text-[10.5px] font-medium tracking-[0.14em] text-[#ebd298] uppercase">
                       <Users className="h-3 w-3" aria-hidden="true" />
                       {space.capacity}
                     </span>
                   </div>
-                  <h3 className="mt-3 font-display text-3xl text-[#231d17]">{space.name}</h3>
-                  <p className="mt-3 text-sm leading-[1.78] text-[#5e564c]">{space.description}</p>
+                  <h3 className="mt-3 font-display text-3xl text-[#f8f2e7]">{space.name}</h3>
+                  <p className="mt-3 text-sm leading-[1.78] text-[#bcb1a1]">{space.description}</p>
                   <div className="mt-5 grid gap-2 sm:grid-cols-2">
                     {space.features.map((feat) => (
-                      <div key={feat} className="flex items-center gap-2 text-xs text-[#373028]">
-                        <Check className="h-3.5 w-3.5 shrink-0 text-[#b68d40]" aria-hidden="true" />
+                      <div key={feat} className="flex items-center gap-2 text-xs text-[#e5dccd]">
+                        <Check className="h-3.5 w-3.5 shrink-0 text-[#d4b572]" aria-hidden="true" />
                         <span>{feat}</span>
                       </div>
                     ))}
@@ -178,7 +188,7 @@ export function ServicesClient() {
                   <button
                     type="button"
                     onClick={() => openModal("private_dining", space.name)}
-                    className="mt-6 inline-flex min-h-[44px] items-center rounded-sm border border-[#b68d40] px-6 text-xs font-semibold tracking-[0.18em] text-[#8f6b28] uppercase transition-colors hover:bg-[#b68d40] hover:text-[#fffdf9]"
+                    className="mt-6 inline-flex min-h-[44px] items-center rounded-sm bg-[#c9a45c] px-6 text-xs font-semibold tracking-[0.18em] text-[#14110e] uppercase transition-colors hover:bg-[#e7cc90]"
                   >
                     Inquire About {space.name}
                   </button>

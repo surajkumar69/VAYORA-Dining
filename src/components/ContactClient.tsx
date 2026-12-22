@@ -66,14 +66,14 @@ export function ContactClient() {
           <div className="grid gap-10 lg:grid-cols-12">
             {/* Address, Hours, Phone & Map */}
             <div className="space-y-6 lg:col-span-5">
-              <div className="rounded-sm border border-[#e4d9c9] bg-[#fffdf9] p-7 shadow-[0_10px_30px_rgba(35,29,23,0.05)]">
+              <div className="rounded-sm border border-[#d4b572]/35 bg-[#161310] p-7 text-[#d8cfc0] shadow-[0_18px_42px_rgba(18,16,14,0.18)]">
                 <div className="flex items-start gap-3.5">
-                  <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-[#b68d40]" aria-hidden="true" />
+                  <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-[#dfc282]" aria-hidden="true" />
                   <div>
-                    <h2 className="text-[11px] font-semibold tracking-[0.22em] text-[#8f6b28] uppercase">
+                    <h2 className="text-[11px] font-semibold tracking-[0.22em] text-[#dfc282] uppercase">
                       Address
                     </h2>
-                    <p className="mt-2 text-sm leading-relaxed text-[#231d17]">
+                    <p className="mt-2 text-sm leading-relaxed text-[#f8f2e7]">
                       {RESTAURANT.contact.addressLine1}
                       <br />
                       {RESTAURANT.contact.city}, {RESTAURANT.contact.country}
@@ -82,7 +82,7 @@ export function ContactClient() {
                       href={RESTAURANT.contact.mapUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-3 inline-flex items-center gap-1.5 border-b border-[#b68d40] pb-0.5 text-[11px] font-semibold tracking-[0.16em] text-[#8f6b28] uppercase"
+                      className="mt-3 inline-flex items-center gap-1.5 border-b border-[#d4b572] pb-0.5 text-[11px] font-semibold tracking-[0.16em] text-[#ebd298] uppercase"
                     >
                       Get Directions
                       <ExternalLink className="h-3 w-3" aria-hidden="true" />
@@ -90,19 +90,19 @@ export function ContactClient() {
                   </div>
                 </div>
 
-                <div className="my-6 h-px bg-[#ece2d4]" aria-hidden="true" />
+                <div className="my-6 h-px bg-[#d4b572]/20" aria-hidden="true" />
 
                 <div className="flex items-start gap-3.5">
-                  <Clock className="mt-0.5 h-5 w-5 shrink-0 text-[#b68d40]" aria-hidden="true" />
+                  <Clock className="mt-0.5 h-5 w-5 shrink-0 text-[#dfc282]" aria-hidden="true" />
                   <div className="w-full">
-                    <h2 className="text-[11px] font-semibold tracking-[0.22em] text-[#8f6b28] uppercase">
+                    <h2 className="text-[11px] font-semibold tracking-[0.22em] text-[#dfc282] uppercase">
                       Opening Hours
                     </h2>
                     <div className="mt-2.5 space-y-2.5 text-sm">
                       {RESTAURANT.hours.map((h) => (
                         <div key={h.days} className="flex flex-col justify-between gap-0.5 sm:flex-row">
-                          <span className="font-medium text-[#231d17]">{h.days}</span>
-                          <span className="text-xs text-[#5e564c]">
+                          <span className="font-medium text-[#f8f2e7]">{h.days}</span>
+                          <span className="text-xs text-[#bcb1a1]">
                             {h.lunch === "Closed" ? h.dinner : `${h.lunch} · ${h.dinner}`}
                           </span>
                         </div>
@@ -111,15 +111,15 @@ export function ContactClient() {
                   </div>
                 </div>
 
-                <div className="my-6 h-px bg-[#ece2d4]" aria-hidden="true" />
+                <div className="my-6 h-px bg-[#d4b572]/20" aria-hidden="true" />
 
                 <div className="space-y-3 text-sm">
-                  <a href={RESTAURANT.contact.phoneHref} className="flex items-center gap-3 text-[#373028] hover:text-[#8f6b28]">
-                    <Phone className="h-4 w-4 text-[#b68d40]" aria-hidden="true" />
+                  <a href={RESTAURANT.contact.phoneHref} className="flex items-center gap-3 text-[#f5efe4] hover:text-[#ebd298]">
+                    <Phone className="h-4 w-4 text-[#dfc282]" aria-hidden="true" />
                     {RESTAURANT.contact.phoneDisplay}
                   </a>
-                  <a href={`mailto:${RESTAURANT.contact.email}`} className="flex items-center gap-3 text-[#373028] hover:text-[#8f6b28]">
-                    <Mail className="h-4 w-4 text-[#b68d40]" aria-hidden="true" />
+                  <a href={`mailto:${RESTAURANT.contact.email}`} className="flex items-center gap-3 text-[#f5efe4] hover:text-[#ebd298]">
+                    <Mail className="h-4 w-4 text-[#dfc282]" aria-hidden="true" />
                     {RESTAURANT.contact.email}
                   </a>
                 </div>

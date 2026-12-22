@@ -39,11 +39,11 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      {/* 1. Light Luxury Editorial Hero */}
-      <section className="relative overflow-hidden border-b border-[#e4d9c9] bg-gradient-to-br from-[#fffdf9] via-[#faf6ef] to-[#f1eae0]">
+      {/* 1. DARK BAND — Dramatic Obsidian & Gold Hero */}
+      <section className="relative overflow-hidden border-b border-[#d4b572]/30 bg-gradient-to-br from-[#14110e] via-[#1c1712] to-[#110f0c]">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-32 right-0 h-[560px] w-[560px] rounded-full bg-[#d4b572]/18 blur-[120px]"
+          className="pointer-events-none absolute -top-28 right-0 h-[560px] w-[560px] rounded-full bg-[#c9a45c]/14 blur-[130px]"
         />
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 py-14 sm:py-20 lg:grid-cols-12 lg:gap-14 lg:px-8 lg:py-24">
           <div className="flex flex-col items-start lg:col-span-6">
@@ -51,49 +51,48 @@ export default function HomePage() {
 
             <div className="mb-4 flex items-center gap-3">
               <span className="gold-rule-left w-10" aria-hidden="true" />
-              <span className="text-[11px] font-semibold tracking-[0.3em] text-[#9a742e] uppercase">
+              <span className="text-[11px] font-semibold tracking-[0.3em] text-[#dfc282] uppercase">
                 {RESTAURANT.tagline}
               </span>
             </div>
 
-            <h1 className="font-display text-5xl leading-[1.04] font-medium text-[#231d17] sm:text-6xl lg:text-[4.5rem]">
+            <h1 className="font-display text-5xl leading-[1.04] font-medium text-[#f8f2e7] sm:text-6xl lg:text-[4.5rem]">
               Where Heritage Meets{" "}
-              <span className="text-gold-luxury italic">Quiet Luxury</span>
+              <span className="text-[#e7cc90] italic">Light &amp; Obsidian</span>
             </h1>
 
-            <p className="mt-6 max-w-xl text-[16px] leading-[1.82] text-[#5e564c]">
+            <p className="mt-6 max-w-xl text-[16px] leading-[1.82] text-[#cbc1b1]">
               {RESTAURANT.heroSubheadline}
             </p>
 
             <div className="mt-9 flex w-full flex-col gap-3.5 sm:w-auto sm:flex-row">
               <Link
                 href="/reservations"
-                className="inline-flex min-h-[52px] items-center justify-center gap-2.5 rounded-sm bg-[#b68d40] px-8 text-xs font-semibold tracking-[0.22em] text-[#fffdf9] uppercase shadow-[0_12px_28px_rgba(182,141,64,0.28)] transition-all hover:bg-[#9a742e]"
+                className="inline-flex min-h-[52px] items-center justify-center gap-2.5 rounded-sm bg-[#c9a45c] px-8 text-xs font-semibold tracking-[0.22em] text-[#14110e] uppercase shadow-[0_12px_30px_rgba(201,164,92,0.28)] transition-all hover:bg-[#e7cc90]"
               >
                 <CalendarDays className="h-4 w-4" aria-hidden="true" />
                 Reserve a Table
               </Link>
               <Link
                 href="/menu"
-                className="inline-flex min-h-[52px] items-center justify-center gap-2.5 rounded-sm border border-[#b68d40]/60 bg-[#fffdf9] px-8 text-xs font-semibold tracking-[0.22em] text-[#8f6b28] uppercase transition-all hover:border-[#8f6b28] hover:bg-[#f4ede2]"
+                className="inline-flex min-h-[52px] items-center justify-center gap-2.5 rounded-sm border border-[#d4b572]/55 bg-white/[0.04] px-8 text-xs font-semibold tracking-[0.22em] text-[#f5efe4] uppercase transition-all hover:border-[#ebd298] hover:bg-white/[0.09]"
               >
-                <UtensilsCrossed className="h-4 w-4" aria-hidden="true" />
+                <UtensilsCrossed className="h-4 w-4 text-[#dfc282]" aria-hidden="true" />
                 Explore Our Menu
               </Link>
             </div>
 
-            <div className="mt-9 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-[#e0d4c3] pt-6 text-[11px] font-medium tracking-[0.18em] text-[#7c7368] uppercase">
+            <div className="mt-9 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-white/10 pt-6 text-[11px] font-medium tracking-[0.18em] text-[#b2a797] uppercase">
               <span>100% Vegetarian</span>
-              <span className="h-1 w-1 rounded-full bg-[#b68d40]" aria-hidden="true" />
+              <span className="h-1 w-1 rounded-full bg-[#d4b572]" aria-hidden="true" />
               <span>Seven-Course Tasting</span>
-              <span className="h-1 w-1 rounded-full bg-[#b68d40]" aria-hidden="true" />
+              <span className="h-1 w-1 rounded-full bg-[#d4b572]" aria-hidden="true" />
               <span>Jain &amp; Vegan Options</span>
             </div>
           </div>
 
-          {/* Right Framed Culinary Visual */}
           <div className="relative lg:col-span-6">
-            <div className="editorial-frame relative overflow-hidden rounded-sm border border-[#d4b572]/55 bg-[#fffdf9] p-3 sm:p-4">
+            <div className="relative overflow-hidden rounded-sm border border-[#d4b572]/45 bg-[#1b1713] p-3 shadow-[0_30px_70px_rgba(0,0,0,0.55)] sm:p-4">
               <div className="relative aspect-[4/3] w-full overflow-hidden rounded-sm">
                 <Image
                   src="/images/gallery-catering.jpg"
@@ -107,16 +106,16 @@ export default function HomePage() {
               </div>
               <div className="flex items-center justify-between px-2 pt-4 pb-1">
                 <div>
-                  <p className="text-[10px] font-semibold tracking-[0.24em] text-[#9a742e] uppercase">
+                  <p className="text-[10px] font-semibold tracking-[0.24em] text-[#dfc282] uppercase">
                     Evening Service
                   </p>
-                  <p className="font-display text-xl text-[#231d17]">
+                  <p className="font-display text-xl text-[#f8f2e7]">
                     The Golden Arc Tasting Ritual
                   </p>
                 </div>
                 <Link
                   href="/services#tasting"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#d4b572] text-[#8f6b28] transition-colors hover:bg-[#b68d40] hover:text-[#fffdf9]"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#d4b572]/60 text-[#ebd298] transition-colors hover:bg-[#c9a45c] hover:text-[#14110e]"
                   aria-label="Explore Tasting Ritual"
                 >
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -127,11 +126,11 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 2. Brand Introduction Strip */}
-      <section className="bg-[#fffdf9] py-20 sm:py-24">
+      {/* 2. LIGHT BAND — Warm Ivory Brand Introduction */}
+      <section className="bg-[#faf6ef] py-20 sm:py-26">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 lg:grid-cols-12 lg:px-8">
           <div className="lg:col-span-5">
-            <div className="editorial-frame overflow-hidden rounded-sm border border-[#e4d9c9] bg-[#faf6ef] p-3">
+            <div className="editorial-frame overflow-hidden rounded-sm border border-[#e4d9c9] bg-[#fffdf9] p-3">
               <div className="relative aspect-[4/3] w-full overflow-hidden rounded-sm">
                 <Image
                   src="/images/dish-gucchi-pulao.jpg"
@@ -149,10 +148,10 @@ export default function HomePage() {
             <SectionHeading
               align="left"
               eyebrow="Brand Introduction"
-              title="Slow-Simmered Heritage, Presented in Light"
-              description="VAYORA DINING reimagines India's royal vegetarian culinary traditions inside a serene, warm-ivory sanctuary. Single-origin Pampore saffron, wild Himalayan morels, heirloom grains, and heartfelt seva unite in every course."
+              title="Slow-Simmered Heritage, Balanced in Contrast"
+              description="VAYORA DINING unites warm ivory serenity with candlelit obsidian intimacy. Single-origin Pampore saffron, wild Himalayan morels, heirloom grains, and heartfelt seva anchor every course."
             />
-            <div className="mt-8 grid grid-cols-3 gap-6 border-y border-[#e4d9c9] py-6">
+            <div className="mt-8 grid grid-cols-3 gap-6 border-y border-[#dfd3c2] py-6">
               <div>
                 <p className="font-display text-3xl text-[#8f6b28] sm:text-4xl">100%</p>
                 <p className="mt-1 text-[10.5px] font-medium tracking-[0.18em] text-[#7c7368] uppercase">
@@ -185,23 +184,33 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 3. Featured Dishes Preview */}
-      <section className="border-t border-[#e4d9c9] bg-[#f4ede2] py-20 sm:py-26">
+      {/* 3. DARK BAND — Deep Charcoal Featured Dishes Showcase */}
+      <section className="border-y border-[#d4b572]/25 bg-[#161310] py-20 sm:py-26">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <SectionHeading
-            eyebrow="Featured Dishes"
-            title="Curated Highlights from Our Kitchen"
-            description="A glimpse into the flavours defining VAYORA DINING. Explore the complete collection on our dedicated Signature Dishes and Menu pages."
-          />
+          <div className="mx-auto max-w-2xl text-center">
+            <div className="mb-4 flex items-center justify-center gap-3">
+              <span className="gold-rule w-10" aria-hidden="true" />
+              <span className="text-[11px] font-semibold tracking-[0.28em] text-[#dfc282] uppercase">
+                Featured Dishes
+              </span>
+              <span className="gold-rule w-10" aria-hidden="true" />
+            </div>
+            <h2 className="font-display text-4xl font-medium text-[#f8f2e7] sm:text-5xl">
+              Curated Highlights from Our Kitchen
+            </h2>
+            <p className="mt-4 text-[15.5px] leading-[1.78] text-[#bcb1a1]">
+              A luminous preview against obsidian stone. Explore the complete collection on our dedicated Signature Dishes and Menu pages.
+            </p>
+          </div>
 
           <div className="mt-14 grid gap-7 md:grid-cols-3">
             {featuredDishes.map((dish, idx) => (
               <LuxuryReveal key={dish.id} delay={idx * 0.08}>
                 <Link
                   href="/signature-dishes"
-                  className="group flex h-full flex-col overflow-hidden rounded-sm border border-[#e0d4c2] bg-[#fffdf9] p-3 shadow-[0_14px_36px_rgba(35,29,23,0.06)] transition-all duration-400 hover:-translate-y-1 hover:border-[#b68d40] hover:shadow-[0_22px_50px_rgba(35,29,23,0.12)]"
+                  className="group flex h-full flex-col overflow-hidden rounded-sm border border-[#d4b572]/28 bg-[#201b16] p-3 shadow-[0_20px_50px_rgba(0,0,0,0.4)] transition-all duration-400 hover:-translate-y-1 hover:border-[#ebd298]/65"
                 >
-                  <div className="relative aspect-[4/3] w-full overflow-hidden rounded-sm bg-[#e8ddd0]">
+                  <div className="relative aspect-[4/3] w-full overflow-hidden rounded-sm bg-[#12100e]">
                     <Image
                       src={dish.image}
                       alt={dish.imageAlt}
@@ -213,15 +222,15 @@ export default function HomePage() {
                   </div>
                   <div className="flex flex-1 flex-col p-4">
                     <div className="flex items-start justify-between gap-3">
-                      <h3 className="font-display text-2xl leading-snug text-[#231d17] group-hover:text-[#8f6b28]">
+                      <h3 className="font-display text-2xl leading-snug text-[#f8f2e7] group-hover:text-[#ebd298]">
                         {dish.name}
                       </h3>
-                      <span className="shrink-0 font-display text-xl font-semibold text-[#9a742e]">
+                      <span className="shrink-0 font-display text-xl font-semibold text-[#dfc282]">
                         ₹{dish.priceINR.toLocaleString("en-IN")}
                       </span>
                     </div>
-                    <p className="mt-2 text-sm leading-relaxed text-[#5e564c]">{dish.subtitle}</p>
-                    <div className="mt-auto flex items-center gap-2 pt-4 text-[10.5px] font-semibold tracking-[0.18em] text-[#8f6b28] uppercase">
+                    <p className="mt-2 text-sm leading-relaxed text-[#bcb1a1]">{dish.subtitle}</p>
+                    <div className="mt-auto flex items-center gap-2 pt-4 text-[10.5px] font-semibold tracking-[0.18em] text-[#dfc282] uppercase">
                       <Leaf className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>{dish.spiceLevel}</span>
                     </div>
@@ -234,14 +243,14 @@ export default function HomePage() {
           <div className="mt-12 flex flex-wrap justify-center gap-4">
             <Link
               href="/signature-dishes"
-              className="inline-flex min-h-[48px] items-center gap-2 rounded-sm bg-[#b68d40] px-7 text-xs font-semibold tracking-[0.2em] text-[#fffdf9] uppercase hover:bg-[#9a742e]"
+              className="inline-flex min-h-[48px] items-center gap-2 rounded-sm bg-[#c9a45c] px-7 text-xs font-semibold tracking-[0.2em] text-[#14110e] uppercase hover:bg-[#e7cc90]"
             >
               View Signature Dishes
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
             <Link
               href="/menu"
-              className="inline-flex min-h-[48px] items-center rounded-sm border border-[#b68d40]/55 bg-[#fffdf9] px-7 text-xs font-semibold tracking-[0.2em] text-[#8f6b28] uppercase hover:bg-[#faf6ef]"
+              className="inline-flex min-h-[48px] items-center rounded-sm border border-[#d4b572]/50 bg-transparent px-7 text-xs font-semibold tracking-[0.2em] text-[#f5efe4] uppercase hover:bg-white/6"
             >
               Browse Full Menu
             </Link>
@@ -249,20 +258,17 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4. Restaurant Highlights */}
-      <section className="border-t border-[#e4d9c9] bg-[#fffdf9] py-20 sm:py-26">
+      {/* 4. LIGHT BAND — Soft Cream & Beige Highlights + Guest Quote */}
+      <section className="bg-[#fffdf9] py-20 sm:py-26">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <SectionHeading
-            eyebrow="Restaurant Highlights"
-            title="The VAYORA Experience"
-          />
+          <SectionHeading eyebrow="Restaurant Highlights" title="The VAYORA Experience" />
 
           <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {WHY_CHOOSE_VAYORA.slice(0, 3).map((item, idx) => (
               <LuxuryReveal
                 key={item.number}
                 delay={idx * 0.08}
-                className="rounded-sm border border-[#e4d9c9] bg-[#faf6ef] p-8"
+                className="rounded-sm border border-[#e4d9c9] bg-[#faf6ef] p-8 shadow-[0_6px_24px_rgba(35,29,23,0.04)]"
               >
                 <span className="font-display text-3xl text-[#b68d40]">{item.number}</span>
                 <div className="gold-rule-left my-4 w-10" aria-hidden="true" />
@@ -272,8 +278,8 @@ export default function HomePage() {
             ))}
           </div>
 
-          <div className="mt-16 rounded-sm border border-[#e4d9c9] bg-[#f7f1e7] p-8 text-center sm:p-12">
-            <Quote className="mx-auto h-7 w-7 text-[#b68d40]/60" aria-hidden="true" />
+          <div className="mt-16 rounded-sm border border-[#e0d3c0] bg-[#f4ede2] p-8 text-center sm:p-12">
+            <Quote className="mx-auto h-7 w-7 text-[#b68d40]/70" aria-hidden="true" />
             <blockquote className="mx-auto mt-4 max-w-3xl font-display text-2xl leading-[1.45] text-[#231d17] italic sm:text-3xl">
               &ldquo;{TESTIMONIALS[0].quote}&rdquo;
             </blockquote>
@@ -289,30 +295,34 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 5. Reservation CTA */}
-      <section className="relative overflow-hidden border-t border-[#e4d9c9] bg-gradient-to-r from-[#ede3d4] via-[#f6efe3] to-[#ede3d4] py-20 sm:py-24">
-        <div className="mx-auto max-w-3xl px-6 text-center">
-          <div className="inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.28em] text-[#8f6b28] uppercase">
+      {/* 5. DARK BAND — Dramatic Espresso Reservation Call-to-Action */}
+      <section className="relative overflow-hidden border-t border-[#d4b572]/30 bg-gradient-to-br from-[#1b1611] via-[#15120e] to-[#110f0c] py-20 sm:py-24">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-1/2 left-1/2 h-[320px] w-[620px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#c9a45c]/12 blur-[120px]"
+        />
+        <div className="relative mx-auto max-w-3xl px-6 text-center">
+          <div className="inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.28em] text-[#dfc282] uppercase">
             <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Evening &amp; Private Dining</span>
           </div>
-          <h2 className="mt-4 font-display text-4xl font-medium text-[#231d17] sm:text-5xl">
-            Allow Us to Prepare <span className="text-gold-luxury italic">Your Table</span>
+          <h2 className="mt-4 font-display text-4xl font-medium text-[#f8f2e7] sm:text-5xl">
+            Allow Us to Prepare <span className="text-[#e7cc90] italic">Your Table</span>
           </h2>
-          <p className="mx-auto mt-5 max-w-xl text-[15.5px] leading-[1.8] text-[#5e564c]">
+          <p className="mx-auto mt-5 max-w-xl text-[15.5px] leading-[1.8] text-[#cbc1b1]">
             Reserve online for weekday lunches, seven-course tasting rituals, or intimate private celebrations. Our concierge confirms every seating personally.
           </p>
           <div className="mt-9 flex flex-col justify-center gap-4 sm:flex-row">
             <Link
               href="/reservations"
-              className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-sm bg-[#b68d40] px-9 text-xs font-semibold tracking-[0.22em] text-[#fffdf9] uppercase shadow-[0_12px_28px_rgba(182,141,64,0.28)] hover:bg-[#9a742e]"
+              className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-sm bg-[#c9a45c] px-9 text-xs font-semibold tracking-[0.22em] text-[#14110e] uppercase shadow-[0_12px_28px_rgba(201,164,92,0.25)] hover:bg-[#e7cc90]"
             >
               <CalendarDays className="h-4 w-4" aria-hidden="true" />
               Reserve Now
             </Link>
             <Link
               href="/contact"
-              className="inline-flex min-h-[52px] items-center justify-center rounded-sm border border-[#b68d40]/60 bg-[#fffdf9] px-9 text-xs font-semibold tracking-[0.22em] text-[#8f6b28] uppercase hover:bg-[#faf6ef]"
+              className="inline-flex min-h-[52px] items-center justify-center rounded-sm border border-[#d4b572]/55 px-9 text-xs font-semibold tracking-[0.22em] text-[#f5efe4] uppercase hover:bg-white/6"
             >
               Contact Concierge
             </Link>

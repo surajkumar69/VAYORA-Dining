@@ -145,19 +145,19 @@ export function ReservationForm() {
     <section className="bg-[#faf6ef] py-16 sm:py-24">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-12">
-          {/* Left Concierge Notes */}
+          {/* Left Dark Obsidian Concierge Sidebar */}
           <div className="space-y-6 lg:col-span-4">
-            <div className="rounded-sm border border-[#e4d9c9] bg-[#fffdf9] p-7">
+            <div className="rounded-sm border border-[#d4b572]/35 bg-[#161310] p-7 text-[#d8cfc0] shadow-[0_16px_40px_rgba(18,16,14,0.16)]">
               <div className="flex items-start gap-3">
-                <Clock className="mt-0.5 h-5 w-5 shrink-0 text-[#b68d40]" aria-hidden="true" />
+                <Clock className="mt-0.5 h-5 w-5 shrink-0 text-[#dfc282]" aria-hidden="true" />
                 <div>
-                  <h2 className="text-xs font-semibold tracking-[0.2em] text-[#8f6b28] uppercase">
+                  <h2 className="text-xs font-semibold tracking-[0.2em] text-[#dfc282] uppercase">
                     Seating Hours
                   </h2>
-                  <ul className="mt-3 space-y-2 text-sm text-[#5e564c]">
+                  <ul className="mt-3 space-y-2 text-sm text-[#cbc1b1]">
                     {RESTAURANT.hours.map((h) => (
                       <li key={h.days}>
-                        <span className="block font-medium text-[#231d17]">{h.days}</span>
+                        <span className="block font-medium text-[#f8f2e7]">{h.days}</span>
                         <span className="text-xs">
                           {h.lunch === "Closed" ? h.dinner : `${h.lunch} · ${h.dinner}`}
                         </span>
