@@ -29,15 +29,13 @@ const NAV_ITEMS: NavItem[] = [
   },
   { label: "Signature Dishes", href: "/signature-dishes" },
   { label: "Gallery", href: "/gallery" },
-  {
-    label: "Our Services",
-    href: "/services",
-    children: [
+  { label: "Our Services", href: "/services", children: [
       { label: "Tasting Rituals", href: "/services#tasting", description: "Seven-course & lunch" },
       { label: "Private Dining", href: "/services#private-dining", description: "Salons for 8–36 guests" },
       { label: "Catering Services", href: "/services#catering", description: "At your venue or ours" },
     ],
   },
+  { label: "Gift Vouchers", href: "/gift-vouchers" },
   { label: "Reservations", href: "/reservations" },
   { label: "Contact Us", href: "/contact" },
 ];
@@ -92,7 +90,7 @@ export function Navbar({ onOpenConcierge }: { onOpenConcierge?: () => void }) {
 
           <nav
             aria-label="Primary navigation"
-            className="hidden items-center gap-4 xl:flex 2xl:gap-6"
+            className="hidden items-center gap-3 xl:flex 2xl:gap-5"
           >
             {NAV_ITEMS.map((item) => {
               const active = isActive(item.href);
@@ -104,7 +102,7 @@ export function Navbar({ onOpenConcierge }: { onOpenConcierge?: () => void }) {
                     key={item.href}
                     href={item.href}
                     aria-current={active ? "page" : undefined}
-                    className={`group relative py-2 text-[11px] font-medium tracking-[0.15em] whitespace-nowrap uppercase transition-colors ${
+                    className={`group relative py-2 text-[10.5px] font-medium tracking-[0.13em] whitespace-nowrap uppercase transition-colors 2xl:text-[11px] 2xl:tracking-[0.15em] ${
                       active ? "text-[#e7cc90]" : "text-[#e6dfd2] hover:text-[#e7cc90]"
                     }`}
                   >
@@ -130,7 +128,7 @@ export function Navbar({ onOpenConcierge }: { onOpenConcierge?: () => void }) {
                     href={item.href}
                     aria-current={active ? "page" : undefined}
                     aria-expanded={openDropdown === item.label}
-                    className={`group relative inline-flex items-center gap-1 py-2 text-[11px] font-medium tracking-[0.15em] whitespace-nowrap uppercase transition-colors ${
+                    className={`group relative inline-flex items-center gap-1 py-2 text-[10.5px] font-medium tracking-[0.13em] whitespace-nowrap uppercase transition-colors 2xl:text-[11px] 2xl:tracking-[0.15em] ${
                       active ? "text-[#e7cc90]" : "text-[#e6dfd2] hover:text-[#e7cc90]"
                     }`}
                   >

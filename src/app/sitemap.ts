@@ -7,6 +7,7 @@ const ROUTES = [
   "/signature-dishes",
   "/gallery",
   "/services",
+  "/gift-vouchers",
   "/reservations",
   "/contact",
 ];

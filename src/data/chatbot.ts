@@ -26,6 +26,7 @@ export type ChatbotTopicId =
   | "location"
   | "contact"
   | "services"
+  | "gift-vouchers"
   | "faq"
   | "greeting"
   | "dietary"
@@ -67,6 +68,7 @@ export const QUICK_REPLY_OPTIONS: QuickReplyOption[] = [
   { id: "location", label: "Restaurant Location" },
   { id: "contact", label: "Contact Information" },
   { id: "services", label: "Services" },
+  { id: "gift-vouchers", label: "Gift Vouchers" },
   { id: "faq", label: "Frequently Asked Questions" },
 ];
 
@@ -197,7 +199,21 @@ export function getPredefinedResponse(topic: ChatbotTopicId): ChatbotResponseDat
         ],
         links: [
           { label: "Explore Our Services", href: "/services" },
-          { label: "Contact Events Team", href: "/contact" },
+          { label: "Gift Vouchers", href: "/gift-vouchers" },
+        ],
+      };
+
+    case "gift-vouchers":
+      return {
+        topic: "gift-vouchers",
+        lines: [
+          "Share the VAYORA DINING experience with a personalized Gift Voucher preview (sample amounts ₹500, ₹1,000, ₹2,000, ₹5,000, or custom value).",
+          "Choose Ivory Gold or Obsidian Gold styling, personalize your message, and enquire directly with our team on WhatsApp.",
+          "Please note: Enquiries do not purchase or issue a voucher until confirmed by our concierge desk.",
+        ],
+        links: [
+          { label: "Open Gift Vouchers Page", href: "/gift-vouchers" },
+          { label: "Enquire on WhatsApp", href: whatsappUrl, external: true },
         ],
       };
 
@@ -394,6 +410,10 @@ const KEYWORD_RULES: KeywordRule[] = [
       "concierge",
       "reach you",
     ],
+  },
+  {
+    topic: "gift-vouchers",
+    keywords: ["gift", "voucher", "vouchers", "gift card", "present", "coupon", "gifting"],
   },
   {
     topic: "services",

@@ -37,6 +37,7 @@ const FOOTER_LINKS = [
   { label: "Signature Dishes", href: "/signature-dishes" },
   { label: "Gallery", href: "/gallery" },
   { label: "Our Services", href: "/services" },
+  { label: "Gift Vouchers", href: "/gift-vouchers" },
   { label: "Reservations", href: "/reservations" },
   { label: "Contact Us", href: "/contact" },
 ];

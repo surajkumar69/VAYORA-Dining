@@ -652,3 +652,119 @@ export const FAQS: FAQItem[] = [
       "Smart elegant or formal evening attire is warmly encouraged. Complimentary valet service is available at the Aurelia Pavilion entrance (confirm exact venue policy with client).",
   },
 ];
+
+/* --------------------------------------------------------------------------
+ * Configurable Gift Voucher Settings (Sample Amounts & Policies)
+ * Update amounts, validity, and terms to match the client's final offering.
+ * -------------------------------------------------------------------------- */
+export interface GiftVoucherAmountOption {
+  value: number;
+  label: string;
+  tagline: string;
+  featured?: boolean;
+}
+
+export const GIFT_VOUCHER_CONFIG = {
+  isSampleConfigurable: true,
+  minCustomAmount: 500,
+  maxCustomAmount: 50000,
+  validityNote: "Validity period & redemption terms are confirmed upon issuance by our concierge.",
+  amounts: [
+    {
+      value: 500,
+      label: "₹500",
+      tagline: "A thoughtful token of warmth for artisanal elixirs & small plates.",
+    },
+    {
+      value: 1000,
+      label: "₹1,000",
+      tagline: "Ideal for an intimate starter, dessert, or celebratory pairing.",
+    },
+    {
+      value: 2000,
+      label: "₹2,000",
+      tagline: "A gracious gesture toward a composed lunch or dinner for two.",
+      featured: true,
+    },
+    {
+      value: 5000,
+      label: "₹5,000",
+      tagline: "Our signature luxury gifting tier for unforgettable tasting evenings.",
+    },
+  ] as GiftVoucherAmountOption[],
+  howItWorks: [
+    {
+      step: "01",
+      title: "Select Value & Finish",
+      description:
+        "Choose a sample denomination (₹500 – ₹5,000) or enter a custom amount, then pick your preferred Ivory & Gold or Obsidian & Gold card presentation.",
+    },
+    {
+      step: "02",
+      title: "Personalize Your Keepsake",
+      description:
+        "Add the recipient's name, your name, recipient email, and a heartfelt message. Watch your digital voucher preview update instantaneously.",
+    },
+    {
+      step: "03",
+      title: "Enquire via WhatsApp",
+      description:
+        "Send the pre-formatted enquiry directly to our restaurant concierge on WhatsApp. Our team confirms availability, payment instructions, and delivery personally.",
+    },
+  ],
+  whyPerfectGifts: [
+    {
+      number: "01",
+      title: "Timeless Shared Experience",
+      description:
+        "Gift an unhurried evening of candlelight, aroma, and conversation rather than an ordinary object.",
+    },
+    {
+      number: "02",
+      title: "Pure Vegetarian & Inclusive",
+      description:
+        "Crafted in a 100% vegetarian kitchen with Jain, vegan, and gluten-free care — welcoming every guest gracefully.",
+    },
+    {
+      number: "03",
+      title: "Refined Presentation",
+      description:
+        "Personalize with the recipient's name and a bespoke note, coordinated by our concierge for digital or in-person gifting.",
+    },
+    {
+      number: "04",
+      title: "Effortless Occasions",
+      description:
+        "Thoughtfully suited for weddings, anniversaries, Diwali & festive gifting, birthdays, and executive appreciation.",
+    },
+  ],
+  faqs: [
+    {
+      question: "Does clicking 'Enquire on WhatsApp' purchase or issue a voucher immediately?",
+      answer:
+        "No. Submitting an enquiry only opens a pre-formatted WhatsApp message to our concierge desk. No online payment is collected here, and no voucher is issued until confirmed by our restaurant team.",
+    },
+    {
+      question: "Are the listed voucher amounts fixed?",
+      answer:
+        "The ₹500, ₹1,000, ₹2,000, and ₹5,000 tiers shown on this page are configurable sample amounts. You can also enter a custom amount within the enquiry form, and our team will confirm available denominations.",
+    },
+    {
+      question: "How are confirmed vouchers delivered?",
+      answer:
+        "Once payment and details are confirmed directly with our team, delivery options (digital e-voucher via email/WhatsApp or physical keepsake envelope at the restaurant) will be arranged by the concierge.",
+    },
+    {
+      question: "Can the recipient use the voucher for dietary-specific tasting menus?",
+      answer:
+        "Yes — subject to confirmation of final redemption terms at issuance. Our kitchen welcomes Jain, vegan, and gluten-free adaptations with advance notice when reserving a table.",
+    },
+  ],
+  terms: [
+    "Sample denominations (₹500, ₹1,000, ₹2,000, ₹5,000, or Custom) are illustrative and subject to final confirmation by VAYORA DINING.",
+    "Submitting a WhatsApp enquiry does not constitute a completed purchase, reservation, or issued gift voucher.",
+    "Official voucher codes, validity periods, blackout dates (if any), and exact redemption policies are shared directly upon confirmation by our concierge team.",
+    "Vouchers are intended for dine-in experiences at VAYORA DINING unless explicitly confirmed otherwise in writing at the time of issuance.",
+    "For lost voucher assistance or balance queries after issuance, please contact our concierge desk with your original recipient details.",
+  ],
+};

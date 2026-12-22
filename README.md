@@ -10,6 +10,7 @@ Ultra-premium light-luxury, multi-page contemporary Indian vegetarian fine-dinin
 - `/signature-dishes` — **Signature Dishes** (editorial showcase of chef highlights)
 - `/gallery` — **Gallery** (filterable visual archive & keyboard-accessible lightbox)
 - `/services` — **Our Services** (tasting rituals, private dining salons, catering packages & quote modal)
+- `/gift-vouchers` — **Gift Vouchers** (configurable denominations, live Ivory/Obsidian gold voucher preview, personalization form & WhatsApp enquiry)
 - `/reservations` — **Reservations** (dedicated table booking page with confirmation code & WhatsApp handoff)
 - `/contact` — **Contact Us** (address, phone, email, opening hours, map, concierge form & FAQ accordion)
 
