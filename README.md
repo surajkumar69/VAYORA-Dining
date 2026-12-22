@@ -1,36 +1,41 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# VAYORA DINING
 
-## Getting Started
+Ultra-premium contemporary Indian vegetarian fine-dining website built with **Next.js 16**, **React 19**, **TypeScript**, **Tailwind CSS v4**, **Framer Motion**, **Google Gemini (`@google/genai`)**, and **Supabase**.
 
-First, run the development server:
+## Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- **19 Complete Luxury Sections**: Announcement bar, scroll-aware navigation header with accessible mobile drawer, full-screen parallax hero, brand introduction & philosophy, signature tasting ritual, chef's specials, interactive course-based menu with dietary filters & dish detail modal, filterable gallery lightbox, distinction & seasonal offers, online table reservation system, private dining & catering packages with quote modal, testimonials, FAQ accordion, location map & hours, contact concierge form, and premium footer.
+- **Official Brand Identity**: Uploaded VAYORA DINING logo blended seamlessly into the deep matte black (`#080808`), metallic gold (`#C9A45C`), champagne gold (`#E6CB91`), and warm ivory (`#F5EFE4`) palette.
+- **VAYORA AI Digital Concierge**: Floating gold chat assistant backed by Google Gemini (`@google/genai` Interactions API, default `gemini-4-hydrogen`), grounded exclusively in `src/data/restaurant.ts` so prices, allergens, hours, and policies are never invented. Displays an explicit preview state until `GEMINI_API_KEY` is supplied.
+- **Table Reservations & Event Inquiries**: Validated end-to-end with Zod and persisted to Supabase (`supabase/schema.sql`), with graceful preview confirmation codes when Supabase credentials are not yet configured.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Local Setup
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Install dependencies:
+   ```bash
+   npm install
+   ```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+2. Configure environment variables:
+   ```bash
+   cp .env.example .env.local
+   ```
+   Fill in:
+   - `GEMINI_API_KEY` (required for live **VAYORA AI** multi-turn responses)
+   - `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` (required for persistent reservation & inquiry storage)
+   - `NEXT_PUBLIC_SITE_URL` (your production domain for SEO metadata & sitemap)
 
-## Learn More
+3. Create Supabase tables:
+   Run [`supabase/schema.sql`](supabase/schema.sql) inside your Supabase SQL Editor.
 
-To learn more about Next.js, take a look at the following resources:
+4. Replace configurable restaurant data:
+   Edit [`src/data/restaurant.ts`](src/data/restaurant.ts) with the client's verified address, phone number, email, opening hours, menu items, INR pricing, allergens, policies, private dining capacities, catering packages, and testimonials.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+5. Run the development server:
+   ```bash
+   npm run dev
+   ```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Deploying to Vercel
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Push the repository to GitHub, import it in Vercel, configure the environment variables from `.env.example`, and deploy.

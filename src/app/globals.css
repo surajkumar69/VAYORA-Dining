@@ -1,26 +1,246 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-obsidian: #080808;
+  --bg-charcoal: #10100f;
+  --bg-elevated: #161513;
+  --bg-glass: rgba(12, 12, 11, 0.86);
+
+  --gold-metallic: #c9a45c;
+  --gold-champagne: #e6cb91;
+  --gold-antique: #997636;
+  --gold-hairline: rgba(201, 164, 92, 0.22);
+  --gold-hairline-strong: rgba(230, 203, 145, 0.48);
+
+  --ivory: #f5efe4;
+  --ivory-soft: #e2d9c8;
+  --stone: #b6ada0;
+  --stone-muted: #8b8275;
+
+  --error-rose: #e3877d;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-obsidian: var(--bg-obsidian);
+  --color-charcoal: var(--bg-charcoal);
+  --color-elevated: var(--bg-elevated);
+  --color-gold: var(--gold-metallic);
+  --color-champagne: var(--gold-champagne);
+  --color-antique: var(--gold-antique);
+  --color-ivory: var(--ivory);
+  --color-stone: var(--stone);
+  --font-display: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+  background-color: var(--bg-obsidian);
+  color: var(--ivory);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-obsidian);
+  color: var(--ivory);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Selection styling */
+::selection {
+  background: rgba(201, 164, 92, 0.32);
+  color: var(--ivory);
+}
+
+/* Subtle luxury scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0a09;
+}
+::-webkit-scrollbar-thumb {
+  background: #2f2a21;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(201, 164, 92, 0.55);
+}
+
+/* Seamless logo blending against matte black surfaces */
+.vayora-logo-blend {
+  mix-blend-mode: lighten;
+  filter: contrast(1.28) brightness(1.06) saturate(1.08);
+  mask-image: radial-gradient(ellipse 68% 72% at 50% 50%, #000 58%, transparent 94%);
+  -webkit-mask-image: radial-gradient(ellipse 68% 72% at 50% 50%, #000 58%, transparent 94%);
+}
+
+/* Subtle gold hairline text sheen (restrained, not flashy) */
+.text-gold-editorial {
+  background: linear-gradient(120deg, #b89146 0%, #ecd49d 48%, #c9a45c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Fine dark grain overlay for tactile matte luxury */
+.grain-surface::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+}
+
+/* Gold shimmer border line utility */
+.gold-rule {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(201, 164, 92, 0.55), transparent);
+}
+
+.gold-rule-left {
+  height: 1px;
+  background: linear-gradient(90deg, rgba(201, 164, 92, 0.65), transparent);
+}
+
+/* Accessible focus-visible indicator across all interactive elements */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--gold-champagne);
+  outline-offset: 3px;
+}
+
+/* Native <dialog> modal scroll containment (no body overflow locking) */
+dialog:modal {
+  overscroll-behavior: contain;
+  background: transparent;
+  color: var(--ivory);
+  border: 0;
+  padding: 0;
+  max-width: min(94vw, 980px);
+  max-height: 92svh;
+  margin: auto;
+}
+
+dialog::backdrop {
+  background: rgba(4, 4, 4, 0.88);
+  backdrop-filter: blur(8px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Subtle native scroll-driven parallax enhancement */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes vayora-parallax-slow {
+      from {
+        transform: translateY(-4%) scale(1.06);
+      }
+      to {
+        transform: translateY(4%) scale(1.06);
+      }
+    }
+
+    .scroll-parallax-media {
+      animation: vayora-parallax-slow linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+  }
+}
+
+/* Form controls — WCAG compliant & zero premature :invalid styling */
+.vayora-input {
+  width: 100%;
+  min-height: 48px;
+  background-color: rgba(255, 255, 255, 0.028);
+  border: 1px solid rgba(201, 164, 92, 0.24);
+  color: var(--ivory);
+  font-size: max(1rem, 0.95em);
+  line-height: 1.4;
+  padding: 0.72rem 0.95rem;
+  border-radius: 2px;
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.vayora-input::placeholder {
+  color: #7c7468;
+}
+
+.vayora-input:hover {
+  border-color: rgba(201, 164, 92, 0.45);
+}
+
+.vayora-input:focus {
+  border-color: var(--gold-champagne);
+  background-color: rgba(201, 164, 92, 0.05);
+}
+
+.vayora-input:is(:user-invalid, .user-invalid-fallback) {
+  border-color: var(--error-rose);
+  background-color: rgba(227, 135, 125, 0.06);
+}
+
+.vayora-input:is(:user-invalid, .user-invalid-fallback) + .vayora-field-error {
+  display: block;
+}
+
+.vayora-field-error {
+  display: none;
+  color: var(--error-rose);
+  font-size: 0.8125rem;
+  margin-top: 0.35rem;
+}
+
+/* Canonical visually-hidden utility for live announcements & honeypots */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Date picker & select contrast for dark theme */
+input[type="date"] {
+  color-scheme: dark;
+}
+
+select.vayora-input option {
+  background-color: #141413;
+  color: var(--ivory);
+}
+
+/* Subtle horizontal ambient glow behind floating CTA */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes gold-pulse-ring {
+    0%,
+    100% {
+      transform: scale(1);
+      opacity: 0.45;
+    }
+    50% {
+      transform: scale(1.18);
+      opacity: 0;
+    }
+  }
+
+  .animate-gold-pulse {
+    animation: gold-pulse-ring 3.6s ease-in-out infinite;
+  }
 }
